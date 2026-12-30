@@ -1,886 +1,882 @@
 {
-  "walidboulanouar/freefall": {
-    "what": "음성과 화면으로 macOS를 조작하는 AI 에이전트",
-    "topic": "AI 에이전트"
-  },
-  "wrong-nebula/sculta": {
-    "what": "AI 에이전트용 경량 3D 모델링 엔진 및 MCP 서버",
-    "topic": "영상·디자인"
-  },
-  "anthropics/rattle": {
-    "what": "프로그램 검증을 지원하는 Rust풍 프로그래밍 언어",
-    "topic": "개발 도구"
-  },
-  "the-shop/mitnc": {
-    "what": "AI 연구 제한 단체를 배제하는 MIT 변형 라이선스",
-    "topic": "개발 도구"
-  },
-  "anomalyco/blood": {
-    "what": "빠른 성능을 내세운 범용 프로그래밍 언어",
-    "topic": "개발 도구"
-  },
-  "tiann/iDroid": {
-    "what": "Android 앱에서 iOS·macOS를 네이티브 실행하는 도구",
-    "topic": "OS·기기"
-  },
-  "LewisOrton/tailremote": {
-    "what": "Tailscale·LAN 기반 저지연 원격 데스크톱 도구",
-    "topic": "OS·기기"
-  },
-  "jonathanmuller/NoModem": {
-    "what": "ESP32-S3 Wi-Fi로 LTE를 구현하는 소프트웨어 모뎀",
-    "topic": "OS·기기"
-  },
-  "fursonek/smooth": {
-    "what": "Windows 11용 작업표시줄·시작 메뉴·창 전환기",
-    "topic": "OS·기기"
-  },
-  "HKUDS/Game-Anything": {
-    "what": "게임 플레이로 무엇이든 학습하는 프로젝트",
-    "topic": "게임"
-  },
-  "saadkamal/opensky": {
-    "what": "음성·텍스트로 데스크톱을 제어하는 오픈소스 AI 에이전트",
-    "topic": "AI 에이전트"
-  },
-  "51bodila/all-uncensored-ai": {
-    "what": "기기에 맞춰 무검열 AI 모델을 자동 설치·조정하는 도구",
-    "topic": "AI 모델"
-  },
-  "mxhm11cr/WSM": {
-    "what": "Windows에서 macOS 앱과 데스크톱을 실행하는 도구",
-    "topic": "OS·기기"
-  },
-  "azakhary/humanoit": {
-    "what": "체형·헤어·의상·애니메이션을 편집하는 3D 캐릭터 에디터",
-    "topic": "영상·디자인"
-  },
-  "ACE-Music/ACE-Music-V1-Flash": {
-    "what": "텍스트로 노래 전체를 로컬에서 생성하는 AI 음악 모델",
-    "topic": "영상·디자인"
-  },
-  "yetone/alma": {
-    "what": "여러 OS를 지원하는 AI 에이전트 실행 환경 및 앱",
-    "topic": "AI 에이전트"
-  },
-  "future-agi/omega": {
-    "what": "장기 실행·자율 개선 AI 에이전트 팀 프레임워크",
-    "topic": "AI 에이전트"
-  },
-  "doorlessai/explainer-video": {
-    "what": "YouTube 3D·애니메이션 스타일을 코드로 재현하는 스킬",
-    "topic": "영상·디자인"
-  },
-  "sai2fast/zword": {
-    "what": "AI 에이전트용 바이너리 리버스 엔지니어링 엔진",
-    "topic": "개발 도구"
-  },
-  "lymvista/DeskDive": {
-    "what": "Linux·macOS·Windows용 경량 화면 제어 AI 에이전트",
-    "topic": "AI 에이전트"
-  },
-  "anomalyco/bloodshot": {
-    "what": "코드 중심으로 영상을 제작하는 영화 스튜디오 도구",
-    "topic": "영상·디자인"
-  },
-  "21ar/open-ui": {
-    "what": "실제 UI 인터랙션·모션 패턴·디자인 가이드 모음",
-    "topic": "학습·자료"
-  },
-  "context-dot-dev/blood-browser": {
-    "what": "자동화와 MCP를 지원하는 단일 파일 헤드리스 브라우저",
-    "topic": "개발 도구"
-  },
-  "Bndrwe/bob": {
-    "what": "AI 에이전트용 단일 파일 3D 모델링·렌더링 엔진",
-    "topic": "영상·디자인"
-  },
-  "RitOnchain/awesome-claude-trading": {
-    "what": "Claude 기반 트레이딩 관련 자료 모음",
-    "topic": "학습·자료"
-  },
-  "mrnote-ai/MRNote": {
-    "what": "문서·드로잉·오피스·PDF 편집을 통합한 AI 작업 공간",
-    "topic": "앱·생활"
-  },
-  "NVlabs/nanolize": {
-    "what": "코드를 영상으로 변환하는 경량 프로젝트",
-    "topic": "영상·디자인"
-  },
-  "openai/mcpfs": {
-    "what": "파일 시스템 접근을 제공하는 MCP 도구 모음",
-    "topic": "AI 에이전트"
-  },
-  "GuangYiDing/OPPO-Pad-Mini-macOS-Release": {
-    "what": "OPPO Pad Mini용 macOS 부팅 이미지 및 설치 가이드",
-    "topic": "OS·기기"
-  },
-  "Misakago/langcore-live2d-studio": {
-    "what": "웹 기반 2D 애니메이션·로컬 얼굴 추적 스튜디오",
-    "topic": "영상·디자인"
-  },
-  "51bodila/quant-trading-math": {
-    "what": "퀀트 트레이딩 공식·Python 함수·면접 질문 모음",
-    "topic": "학습·자료"
-  },
-  "jasersandi/AI-Girlfriend-Photo-Video-Generator": {
-    "what": "성인용 AI 연인 사진·영상 생성 웹 서비스 홍보",
-    "topic": "제외"
-  },
-  "xikhar/pixelcore": {
-    "what": "픽셀 아트 게임·애니메이션 제작용 AI 에이전트 스킬",
-    "topic": "게임"
-  },
-  "QwenLM/Qwen-SVG": {
-    "what": "영상·텍스트·오디오를 코드로 생성하는 멀티모달 기술 보고서",
-    "topic": "학습·자료"
-  },
-  "anshpay/simbox": {
-    "what": "모바일·Apple 앱 개발용 시뮬레이터·기기 실행 환경",
-    "topic": "개발 도구"
-  },
-  "stencil-hq/tern": {
-    "what": "작업 공간을 통합한 개발자용 터미널",
-    "topic": "개발 도구"
-  },
-  "MiniMax-AI/MFlashKV": {
-    "what": "가속기 커널이 NVMe SSD를 직접 읽고 쓰는 라이브러리",
-    "topic": "OS·기기"
-  },
-  "RitOnchain/awesome-free-ai-apis": {
-    "what": "무료 AI API 제공자와 모델 정보를 모은 목록",
-    "topic": "학습·자료"
-  },
-  "Covex-Code/covex-neuron": {
-    "what": "AWS Trainium용 LLM 추론 엔진 및 커널 스택",
-    "topic": "AI 모델"
-  },
-  "PycKamil/skyfall": {
-    "what": "Gemma 기반 로컬 macOS 화면 제어 AI 에이전트",
-    "topic": "AI 에이전트"
-  },
-  "petergpt/cpp-3d-styles": {
-    "what": "C++로 만든 630가지 3D 애니메이션 스타일과 단편 영상 모음",
-    "topic": "영상·디자인"
-  },
-  "LiteLoaderCC/LiteloaderCC": {
-    "what": "탐지 우회를 내장한 Claude Code 데스크톱 플러그인 도구",
-    "topic": "AI 에이전트"
-  },
-  "emberian/swarmholler": {
-    "what": "도서·논문 목록을 오프라인 검색하고 파일을 받는 도구",
-    "topic": "앱·생활"
-  },
-  "erkamyaman/sleepytoken": {
-    "what": "남은 AI 토큰으로 밤새 메모 속 아이디어를 프로젝트로 만드는 도구",
-    "topic": "AI 에이전트"
-  },
-  "Rover1218/PixelPerch": {
-    "what": "Windows용 다이내믹 아일랜드 및 유리 독 작업표시줄 대체 도구",
-    "topic": "OS·기기"
-  },
-  "QwinkleTee/fastsh": {
-    "what": "Windows용 명령 실행기·웹 요약기·MCP 서버 통합 도구",
-    "topic": "개발 도구"
-  },
-  "SirilLM/siri-llm": {
-    "what": "Siri의 질문 답변과 그림 생성을 내 AI 모델로 바꾸는 도구",
-    "topic": "AI 모델"
-  },
-  "nexu-io/opentv": {
-    "what": "AI 에이전트 연동 숏드라마·모션 코믹 제작 템플릿과 워크플로",
-    "topic": "영상·디자인"
-  },
-  "larp-more-better/larp-more-better": {
-    "what": "Rust 기반 게임 재컴파일·셰이더·그래픽 실행기 및 런처",
-    "topic": "OS·기기"
-  },
-  "Aditya1404Sal/wasmdroid": {
-    "what": "설치 없이 웹 브라우저에서 실행하는 Android 에뮬레이터",
-    "topic": "OS·기기"
-  },
-  "TiElixir/blender-anything": {
-    "what": "휴대폰 촬영 영상을 Blender용 실제 크기 3D로 바꾸는 도구",
-    "topic": "영상·디자인"
-  },
-  "atomsprout/vphone-windows": {
-    "what": "Windows 창에서 가상 iPhone iOS를 실행하는 에뮬레이터",
-    "topic": "OS·기기"
-  },
-  "anthropics/crypto-notes": {
-    "what": "암호학 연구 과정의 초안 노트와 작업 아이디어를 모은 자료",
-    "topic": "학습·자료"
-  },
-  "aliumutidiz/frame-rust": {
-    "what": "영상·Live2D·웹 지원 Windows 라이브 배경화면 엔진",
-    "topic": "앱·생활"
-  },
-  "Cosmo/pectin": {
-    "what": "Raspberry Pi 5에서 macOS를 직접 실행하는 프로젝트",
-    "topic": "OS·기기"
-  },
-  "shengshu-ai/Vidu-S3": {
-    "what": "실시간 상호작용·편집·코드 기반 게임을 지원하는 오픈소스 프로젝트",
-    "topic": "AI 모델"
-  },
-  "datawhalechina/how-agentic": {
-    "what": "처음부터 AI 에이전트를 설계하는 방법을 다루는 학습 자료",
-    "topic": "학습·자료"
-  },
-  "lostfnm/hotd0g": {
-    "what": "iOS 15~27.3 환경의 샌드박스 탈출 취약점 개념 증명 코드",
-    "topic": "OS·기기"
-  },
-  "Minglink/Antigravity-jailbreak": {
-    "what": "Antigravity 제한 우회 및 사이드바 플러그인 추가 도구",
-    "topic": "AI 에이전트"
-  },
-  "everettjf/PocketNT": {
-    "what": "Android에서 가상 머신 없이 Windows 앱을 실행하는 도구",
-    "topic": "OS·기기"
-  },
-  "zhinea/tinydroid": {
-    "what": "50MB 메모리로 앱을 돌리는 가벼운 Android 11 에뮬레이터",
-    "topic": "OS·기기"
-  },
-  "museaigen/awesome-muse-prompts": {
-    "what": "미리보기와 데이터셋을 포함한 이미지·영상 AI 프롬프트 모음",
-    "topic": "영상·디자인"
-  },
-  "Taichu-AI/ZDTaichu5.1-4B": {
-    "what": "물리 세계 이해와 장기 행동을 위한 멀티모달 AI 파운데이션 모델",
-    "topic": "AI 모델"
-  },
-  "anomalyco/tear": {
-    "what": "결정론적 시뮬레이션과 모델 기반 코드 검증 테스트 도구",
-    "topic": "개발 도구"
-  },
-  "recompdev/tequila": {
-    "what": "레이 트레이싱과 셰이더를 개선하는 Windows용 그래픽 런처",
-    "topic": "게임"
-  },
-  "nvdriver/nvdriver-windows": {
-    "what": "Rust로 만든 오픈소스 Windows용 NVIDIA 드라이버",
-    "topic": "OS·기기"
-  },
-  "khanhduytran0/3uFPSync": {
-    "what": "판매 종료 앱 영구 서명용 FairPlay 인증 설치 스크립트",
-    "topic": "OS·기기"
-  },
-  "SamG-Coder/ProcThreeTree": {
-    "what": "브라우저에서 3D 나무·식물·장면을 만들어 엔진으로 내보내는 도구",
-    "topic": "영상·디자인"
-  },
-  "cayden970207/nb3-pixel-craft": {
-    "what": "AI 에이전트로 픽셀 아트 게임 캐릭터를 만드는 도구",
-    "topic": "게임"
-  },
-  "BilibiliSponsorBlock/plugin": {
-    "what": "Bilibili 영상의 광고·협찬 구간을 건너뛰는 확장 도구",
-    "topic": "앱·생활"
-  },
-  "huami1314/Facet": {
-    "what": "iOS 지갑 카드 디자인과 상태 표시줄을 꾸미는 시스템 도구",
-    "topic": "OS·기기"
-  },
-  "anomalyco/darkline": {
-    "what": "무료로 쓸 수 있는 네이티브 PDF 뷰어 및 편집 프로그램",
-    "topic": "앱·생활"
-  },
-  "CMToolbox/WARP.yaml": {
-    "what": "Cloudflare WARP를 프록시 구독 링크로 바꾸는 관리 도구",
-    "topic": "OS·기기"
-  },
-  "luka0x12/Lyra": {
-    "what": "단일 GPU로 학습한 3.26억 파라미터 언어 모델 코드",
-    "topic": "AI 모델"
-  },
-  "andrew-babo/gflow4ai": {
-    "what": "AI 에이전트로 Google Flow 이미지·영상을 만드는 도구",
-    "topic": "영상·디자인"
-  },
-  "mirabase/mirabase": {
-    "what": "여러 AI 에이전트가 공유하는 파일 기반 장기 기억·맥락 관리 도구",
-    "topic": "AI 에이전트"
-  },
-  "rysana-os/ftlc": {
-    "what": "C와 C++ 언어로 작성된 코드를 기계어로 바꾸는 컴파일러",
-    "topic": "개발 도구"
-  },
-  "superdesk-one/superdesk": {
-    "what": "주식·암호화폐 시세 비교와 시장 감시 레이더를 제공하는 웹 도구",
-    "topic": "금융"
-  },
-  "yushu-ing/MacOverseas": {
-    "what": "macOS 지역 제한 기능 해제 및 Siri 외부 AI 연동 도구",
-    "topic": "OS·기기"
-  },
-  "rustyardorg/rustyard": {
-    "what": "오픈소스 Rust 앱 스토어·패키지 관리자 및 MCP 서버",
-    "topic": "개발 도구"
-  },
-  "mikutyan4/P-Accept": {
-    "what": "AI 학회 논문의 채택 확률을 예측하고 분석하는 도구",
-    "topic": "학습·자료"
-  },
-  "gogoymh/ontology-anything": {
-    "what": "텍스트와 문서, 미디어를 검증된 지식 구조로 바꾸는 도구",
-    "topic": "개발 도구"
-  },
-  "thom-heinrich/piratecontextprotocol": {
-    "what": "무료 챗봇에 터미널, 화면 공유, 기억 기능을 붙이는 도구",
-    "topic": "AI 에이전트"
-  },
-  "zhenbai123/GPT-code-video-skills": {
-    "what": "영상 분석과 코드 기반 애니메이션 제작을 돕는 AI 스킬 모음",
-    "topic": "영상·디자인"
-  },
-  "canaone-ca/canada-one": {
-    "what": "캐나다 생활용 교통, 날씨, 지역 서비스 미니 앱 모음",
-    "topic": "앱·생활"
-  },
-  "warpdotdev/open-factory-spec": {
-    "what": "소프트웨어 자동화 공장을 만들기 위한 공개 명세서",
-    "topic": "개발 도구"
-  },
-  "vunokfertoas/codex-jailbreak": {
-    "what": "AI 모델의 제한을 우회하는 탈옥 프롬프트와 지침 모음",
-    "topic": "AI 모델"
-  },
-  "KrisWuli006/k-graph-saas": {
-    "what": "문서와 웹을 지식 그래프로 바꿔 질의응답하는 구축 도구",
-    "topic": "앱·생활"
-  },
-  "igorsyrbu/openboard": {
-    "what": "Mac, Windows, Linux용 로컬 프로젝트 관리 앱",
-    "topic": "앱·생활"
-  },
-  "IA-pour-adultes/ai-best-video-tool": {
-    "what": "유료 AI 성인 사진·영상 생성 사이트 홍보 페이지",
-    "topic": "제외"
-  },
-  "fournarin/claymation": {
-    "what": "그림을 점토 스톱모션 느낌의 3D 애니메이션으로 만드는 도구",
-    "topic": "영상·디자인"
-  },
-  "11charts/11charts-app": {
-    "what": "Windows와 macOS용 무료 암호화폐 주문 흐름 차트 앱",
-    "topic": "금융"
-  },
-  "facebookresearch/universal-brain": {
-    "what": "다양한 뇌파와 뇌 영상 데이터를 다루는 범용 AI 모델",
-    "topic": "AI 모델"
-  },
-  "pingdotgg/t3os": {
-    "what": "AI 에이전트를 실행하고 관리하기 위한 초기 단계 운영체제",
-    "topic": "AI 에이전트"
-  },
-  "Sudhendra/pretrain-index": {
-    "what": "AI 사전학습 기술 사양과 출처를 정리한 지식 베이스",
-    "topic": "학습·자료"
-  },
-  "EL4CTEO/rust-blender-mcp": {
-    "what": "AI 에이전트가 Blender를 제어하게 돕는 연결 도구",
-    "topic": "영상·디자인"
-  },
-  "RitOnchain/opentick": {
-    "what": "가입 없이 가볍게 쓰는 오픈소스 금융 차트 뷰어 앱",
-    "topic": "금융"
-  },
-  "seeARMS/keystone": {
-    "what": "보안 카메라 영상을 로컬 AI로 검색하고 감지하는 도구",
-    "topic": "OS·기기"
-  },
-  "anomalyco/baku": {
-    "what": "AI 에이전트가 화면 없이 Blender를 제어하는 도구",
-    "topic": "영상·디자인"
-  },
-  "google-deepmind/formal-papers": {
-    "what": "컴퓨터로 검증된 수학·전산학 논문 형식화 모음집",
-    "topic": "학습·자료"
-  },
-  "MiG-NJU/MiniSkydive": {
-    "what": "실시간으로 화면을 보고 컴퓨터를 조작하는 AI 에이전트",
-    "topic": "AI 에이전트"
-  },
-  "O2eg/prompt-and-agent-engineering": {
-    "what": "프롬프트 작성과 AI 코딩 에이전트 활용 실전 가이드",
-    "topic": "학습·자료"
-  },
-  "NarYuki/Droidmony": {
-    "what": "루팅 없이 안드로이드폰에서 HarmonyOS를 여는 앱",
-    "topic": "OS·기기"
-  },
-  "markmini1234/ARTEX-Ultra": {
-    "what": "보안 위협 탐지와 감사, AI 연동 기능을 갖춘 플랫폼",
-    "topic": "개발 도구"
-  },
-  "copymuse/iReloc": {
-    "what": "iOS 기기의 GPS 위치를 가상으로 조작하는 시뮬레이터",
-    "topic": "OS·기기"
-  },
-  "brocketdesign/cat-cursor": {
-    "what": "Mac 마우스 커서를 고양이 등 동물 캐릭터로 바꾸는 앱",
-    "topic": "앱·생활"
-  },
-  "51bodila/101-percent-of-astra-6.3": {
-    "what": "GPT-6.3 Astra 설정과 에이전트 지침 설치 스크립트",
-    "topic": "AI 에이전트"
-  },
-  "cihataykas/talktofit-3d-exercises": {
-    "what": "남녀 3D 모델로 680가지 운동 동작을 보여주는 웹·모바일 앱",
-    "topic": "앱·생활"
-  },
-  "web-casa/divemakeup": {
-    "what": "실시간 음성 대화와 화면 주석을 지원하는 데스크톱 AI 도구",
-    "topic": "AI 에이전트"
-  },
-  "constantterm/gln": {
-    "what": "랭글랜즈 추측 등 고등 수학 정리를 Lean으로 형식화한 자료",
-    "topic": "학습·자료"
-  },
   "stablyai/orca": {
-    "what": "구독 중인 여러 AI 봇을 기기·원격에서 실행하는 도구",
+    "what": "자신의 AI 구독으로 여러 코딩 봇을 실행·관리하는 앱",
     "topic": "AI 에이전트"
   },
   "ccch1mneyyy/dsh-Go": {
-    "what": "스마트폰에서 AI 에이전트를 실행·원격 제어하는 앱",
+    "what": "폰과 PC의 여러 AI 코딩 도구를 한곳에서 다루는 클라이언트",
     "topic": "AI 에이전트"
   },
+  "walidboulanouar/freefall": {
+    "what": "말로 요청하면 화면을 보고 대신 클릭·조작하는 음성 AI 에이전트",
+    "topic": "AI 에이전트"
+  },
+  "wrong-nebula/sculta": {
+    "what": "AI가 텍스트로 3D 모델과 CAD 파일을 만들게 돕는 모델링 엔진",
+    "topic": "영상·디자인"
+  },
   "Ray-lea/Argus": {
-    "what": "Windows용 현대식 작업 관리자",
+    "what": "기록 조회와 하드웨어·포트 점검을 갖춘 Windows 작업 관리자",
     "topic": "OS·기기"
   },
+  "anthropics/rattle": {
+    "what": "실행 코드까지 수학적 검증이 가능한 연구용 프로그래밍 언어",
+    "topic": "개발 도구"
+  },
   "morluto/rea": {
-    "what": "앱 동작부터 바이너리까지 분석하는 역공학 도구",
+    "what": "AI 에이전트가 앱과 바이너리의 내부 동작을 분석하게 돕는 도구",
     "topic": "개발 도구"
   },
   "pingdotgg/t3code": {
-    "what": "PC·모바일에서 Claude Code 등을 원격 제어하는 도구",
+    "what": "PC·웹·모바일에서 여러 AI 코딩 에이전트를 원격 제어하는 앱",
     "topic": "AI 에이전트"
   },
   "BaaRai/ARTEX": {
-    "what": "자체 호스팅 AI 자율 모의 해킹 시스템",
+    "what": "실제 트래픽 근거를 남겨 모의 해킹을 수행하는 자율 AI 에이전트",
     "topic": "AI 에이전트"
   },
   "Koimsurai/Arke": {
-    "what": "대기 시간을 줄인 Windows용 파일 탐색기",
-    "topic": "OS·기기"
+    "what": "큰 폴더에서도 버벅이지 않는 Windows용 파일 탐색기",
+    "topic": "앱·생활"
+  },
+  "the-shop/mitnc": {
+    "what": "폐쇄적 AI 연구소를 제외한 MIT 계열 오픈소스 라이선스",
+    "topic": "개발 도구"
   },
   "mattpocock/skills": {
-    "what": "소프트웨어 개발용 AI 에이전트 스킬 모음",
+    "what": "코딩 에이전트에 설치해 쓰는 실무 개발 스킬 모음",
     "topic": "AI 에이전트"
   },
   "gelenmedya/rustyfiles": {
-    "what": "탭·이중 창을 지원하는 Windows·macOS 파일 관리자",
-    "topic": "OS·기기"
+    "what": "탭과 이중 창을 갖춘 Windows·macOS 파일 관리자",
+    "topic": "앱·생활"
   },
   "twobirdsfly/Hentai-Park": {
-    "what": "성인용 이미지·영상·소설 등을 모아보는 클라이언트",
+    "what": "여러 사이트의 성인 콘텐츠를 모아 보는 크로스플랫폼 앱",
     "topic": "제외"
   },
+  "anomalyco/blood": {
+    "what": "네이티브·웹어셈블리로 컴파일되는 메모리 안전 프로그래밍 언어",
+    "topic": "개발 도구"
+  },
+  "tiann/iDroid": {
+    "what": "안드로이드에서 루팅 없이 순정 iOS 등을 실행하는 앱",
+    "topic": "OS·기기"
+  },
   "heygen-com/hyperframes": {
-    "what": "AI와 HTML로 영상을 제작·편집하는 오픈소스 편집기",
+    "what": "HTML과 AI 지시로 영상을 제작·편집해 MP4로 뽑는 도구",
     "topic": "영상·디자인"
   },
   "BitterSecurity/Decepticon": {
-    "what": "레드팀용 자율 해킹 AI 에이전트",
+    "what": "보안 점검 레드팀을 위한 자율 해킹 AI 에이전트 CLI",
     "topic": "AI 에이전트"
   },
   "Niko1221/Strata": {
-    "what": "일반 PC에 대형 AI 모델을 설치·실행하는 추론 엔진",
+    "what": "일반 PC에서 대형 AI 모델을 로컬로 실행하는 추론 엔진",
     "topic": "AI 모델"
   },
   "DietrichGebert/ponytail": {
-    "what": "AI 에이전트가 최소한의 코드만 작성하게 유도하는 도구",
+    "what": "AI 코딩 에이전트가 최소한의 안전한 코드만 짜게 하는 스킬",
     "topic": "AI 에이전트"
   },
   "nextlevelbuilder/ui-ux-pro-max-skill": {
-    "what": "멀티플랫폼 UI·UX 설계를 돕는 AI 에이전트 스킬",
+    "what": "요구에 맞는 UI/UX 디자인 시스템을 생성하는 AI 스킬",
     "topic": "영상·디자인"
   },
+  "LewisOrton/tailremote": {
+    "what": "Tailscale과 LAN으로 쓰는 경량 원격 데스크톱",
+    "topic": "OS·기기"
+  },
   "affaan-m/ECC": {
-    "what": "Claude Code 등 AI 에이전트 성능 최적화 시스템",
+    "what": "코딩 에이전트의 계획·검증·기억·스킬을 통합 관리하는 도구",
     "topic": "AI 에이전트"
   },
   "VoltAgent/awesome-design-md": {
-    "what": "인기 브랜드 UI 디자인 시스템 분석 문서 모음",
+    "what": "에이전트 UI 생성용 유명 브랜드 디자인 문서 모음",
     "topic": "영상·디자인"
   },
   "sindresorhus/awesome": {
-    "what": "다양한 주제의 추천 자료를 모은 큐레이션 목록",
+    "what": "기술부터 생활까지 다양한 주제의 추천 자료 목록 모음",
     "topic": "학습·자료"
   },
   "HuhDept/WinRust": {
-    "what": "작업 표시줄·탐색기 등을 대체하는 Windows 셸",
+    "what": "Windows 작업 표시줄·파일 탐색기 등을 대체하는 경량 셸",
     "topic": "OS·기기"
   },
   "debpalash/VoiceStudio": {
-    "what": "로컬에서 음성 복제·더빙·전사를 하는 오디오 도구",
+    "what": "내 기기에서 음성 복제·더빙·받아쓰기·오디오북을 만드는 도구",
     "topic": "영상·디자인"
   },
   "obra/superpowers": {
-    "what": "AI 에이전트 스킬 프레임워크 및 개발 방법론",
+    "what": "코딩 에이전트에게 설계·계획·테스트 절차를 적용하는 스킬 체계",
     "topic": "AI 에이전트"
   },
   "magnitudedev/magnitude": {
-    "what": "GPU·RAM·SSD에 모델을 나눠 돌리는 추론 엔진",
+    "what": "GPU·RAM·SSD에 나눠 AI 모델을 돌리는 추론 엔진",
     "topic": "AI 모델"
   },
   "rokartur/rscode": {
-    "what": "Visual Studio Code를 Rust로 다시 만든 편집기",
+    "what": "VS Code 설정과 확장을 지원하는 Rust 기반 코드 편집기",
     "topic": "개발 도구"
   },
   "microsoft/FreeHand": {
-    "what": "최소 도구와 프롬프트로 동작하는 AI 에이전트 환경",
+    "what": "AI 모델에 명령 도구 하나만 주어 자율 실행하는 에이전트",
     "topic": "AI 에이전트"
   },
   "Panniantong/Agent-Reach": {
-    "what": "AI 에이전트가 주요 SNS·웹을 검색하는 도구",
-    "topic": "AI 에이전트"
-  },
-  "NVIDIA/NOCA": {
-    "what": "격리 환경에서 PC·브라우저를 조작하는 AI 에이전트",
+    "what": "AI 에이전트가 유튜브·레딧 등 여러 플랫폼을 읽고 검색하는 도구",
     "topic": "AI 에이전트"
   },
   "deepseek-ai/deepseek-harness": {
-    "what": "플러그인 기반의 DeepSeek AI 에이전트 실행 환경",
+    "what": "모든 기능을 플러그인으로 조립해 쓰는 AI 에이전트 실행 환경",
     "topic": "AI 에이전트"
   },
-  "Leonxlnx/cinetic": {
-    "what": "AI 에이전트가 코드로 제작하는 출시 영상·모션 도구",
-    "topic": "영상·디자인"
+  "NVIDIA/NOCA": {
+    "what": "격리된 PC·브라우저·터미널에서 AI 컴퓨터 조작을 실험하는 도구",
+    "topic": "AI 에이전트"
   },
   "Ebony-Vinyl/dsh-our-free-model": {
-    "what": "여러 AI 모델 연결과 로컬 실행을 관리하는 도구",
+    "what": "무료 모델과 여러 AI 계정·API를 하나로 묶는 로컬 게이트웨이",
     "topic": "AI 모델"
   },
+  "Leonxlnx/cinetic": {
+    "what": "코딩 에이전트로 제품 홍보·설명 모션 영상을 코드로 만드는 스킬",
+    "topic": "영상·디자인"
+  },
   "pbakaus/impeccable": {
-    "what": "AI 코딩 에이전트용 UI 디자인 검토·개선 도구",
+    "what": "코딩 에이전트의 UI 디자인을 다듬고 검수해 주는 스킬 모음",
     "topic": "영상·디자인"
   },
   "tt-a1i/archify": {
-    "what": "코드·기획안을 대화형 다이어그램으로 바꾸는 스킬",
-    "topic": "개발 도구"
+    "what": "아이디어나 코드를 편집 가능한 다이어그램으로 만드는 스킬",
+    "topic": "영상·디자인"
   },
   "RinDig/icm-architect": {
-    "what": "폴더 구조를 에이전트 작업 공간으로 설계하는 스킬",
+    "what": "에이전트 작업용 폴더 구조를 설계하거나 기존 폴더를 정리하는 스킬",
     "topic": "AI 에이전트"
   },
   "hindsightai/hindsight": {
-    "what": "스스로 학습하는 AI 에이전트 메모리 시스템",
+    "what": "AI 에이전트가 대화에서 경험을 학습하는 장기 기억 시스템",
     "topic": "AI 에이전트"
   },
   "PopostAI/popost": {
-    "what": "SNS 영상·게시물을 AI로 재제작하는 로컬 편집 도구",
+    "what": "SNS 링크로 인기 영상과 이미지 게시물을 다시 만드는 도구",
     "topic": "영상·디자인"
   },
   "thesysdev/openui": {
-    "what": "생성형 UI 구현을 위한 개방형 표준",
-    "topic": "영상·디자인"
+    "what": "AI 응답을 실시간 UI 화면으로 바꿔 주는 프레임워크",
+    "topic": "개발 도구"
   },
   "firecrawl/firecrawl": {
-    "what": "AI 에이전트를 웹·지식 데이터와 연결하는 인프라",
+    "what": "AI 에이전트에 웹 검색과 외부 자료를 연결하는 도구",
     "topic": "AI 에이전트"
+  },
+  "jonathanmuller/NoModem": {
+    "what": "모뎀·유심 없이 ESP32-S3로 이동통신을 쓰는 라이브러리",
+    "topic": "OS·기기"
   },
   "elementalsouls/Claude-BugHunter": {
-    "what": "취약점 점검·레드팀 작업용 Claude Code 스킬 모음",
-    "topic": "AI 에이전트"
+    "what": "Claude에 보안 취약점 탐색 기술을 더하는 스킬 모음",
+    "topic": "개발 도구"
+  },
+  "fursonek/smooth": {
+    "what": "Windows 11 작업 표시줄과 시작 메뉴를 대체하는 화면 바",
+    "topic": "OS·기기"
   },
   "Leonxlnx/taste-skill": {
-    "what": "웹 디자인 품질을 높이는 AI 에이전트 스킬",
+    "what": "코딩 에이전트가 웹사이트·대시보드를 디자인하게 돕는 스킬",
     "topic": "영상·디자인"
   },
   "Graphify-Labs/graphify": {
-    "what": "코드·문서를 검색 가능한 지식 그래프로 바꾸는 도구",
+    "what": "코드·문서·PDF를 구조화된 지식 그래프로 바꾸는 분석 도구",
     "topic": "개발 도구"
   },
   "gary23w/f-ck_data_brokers": {
-    "what": "데이터 브로커에 개인정보 삭제를 요청하는 스크립트",
+    "what": "데이터 브로커에 개인정보 삭제 요청을 보내는 스크립트",
     "topic": "앱·생활"
   },
   "NousResearch/hermes-agent": {
-    "what": "사용자와 함께 성장하는 AI 에이전트",
+    "what": "기억과 스킬을 쌓으며 성장하는 개인용 AI 에이전트",
     "topic": "AI 에이전트"
   },
   "ersinkoc/phonebox": {
-    "what": "구형 안드로이드 폰을 PC용 터치 제어판으로 바꾸는 도구",
+    "what": "남는 안드로이드 폰을 PC 상태판·터치 컨트롤러로 쓰는 앱",
     "topic": "OS·기기"
   },
   "anthropics/skills": {
-    "what": "AI 에이전트 스킬을 모아둔 공개 저장소",
+    "what": "Claude에 업무별 능력을 더하는 에이전트 스킬 모음",
     "topic": "AI 에이전트"
   },
   "heydamir/unslop": {
-    "what": "AI 티 나는 화면을 깔끔한 디자인으로 바꾸는 Claude 스킬",
+    "what": "AI 티가 나는 화면을 다듬어진 디자인으로 고쳐 주는 스킬",
     "topic": "영상·디자인"
   },
   "storytold/craft-anything": {
-    "what": "소프트웨어 동작을 파악하고 직접 만들도록 돕는 도구",
+    "what": "웹·앱·게임 구조를 분석해 AI로 직접 다시 만드는 도구",
     "topic": "개발 도구"
   },
   "lemomo-ai/lemo-opuscar": {
-    "what": "코드로 영상을 만드는 99가지 스타일 도구 모음",
+    "what": "코드로 짧은 영상을 만드는 99가지 필름 스타일 모음",
     "topic": "영상·디자인"
   },
   "mksglu/context-mode": {
-    "what": "코딩 에이전트의 불필요한 출력량을 줄여주는 로컬 플러그인",
+    "what": "도구 출력량을 줄여 코딩 에이전트 부담을 더는 플러그인",
     "topic": "AI 에이전트"
   },
   "mvanhorn/last30days-skill": {
-    "what": "여러 소셜 플랫폼에서 주제를 조사하는 AI 에이전트 스킬",
+    "what": "여러 SNS와 커뮤니티에서 최근 화제를 찾아주는 검색 스킬",
     "topic": "AI 에이전트"
   },
   "cloudflare/security-audit-skill": {
-    "what": "단계별 보안 점검을 수행하는 코딩 에이전트 스킬",
-    "topic": "AI 에이전트"
+    "what": "코드 보안 취약점을 단계별로 점검하는 에이전트 감사 스킬",
+    "topic": "개발 도구"
   },
   "tashfeenahmed/freellmapi": {
-    "what": "여러 무료 AI 모델 API를 하나로 묶어주는 중계 서버",
+    "what": "여러 무료 LLM API를 하나로 묶어 자동 전환하는 라우터",
     "topic": "AI 모델"
   },
   "blader/humanizer": {
-    "what": "글에서 AI가 쓴 듯한 흔적을 지워주는 에이전트 스킬",
+    "what": "AI가 쓴 어색한 영문을 자연스러운 문장으로 고치는 스킬",
     "topic": "AI 에이전트"
   },
   "kalil0321/reverse-api-engineer": {
-    "what": "웹사이트를 분석해 API 클라이언트로 만들어주는 도구",
+    "what": "웹사이트 통신을 분석해 API 연결 코드를 만드는 도구",
     "topic": "개발 도구"
   },
   "awesome-selfhosted/awesome-selfhosted": {
-    "what": "개인 서버에 직접 설치해 쓰는 무료 웹 서비스 목록",
+    "what": "개인 서버에 직접 설치해 쓰는 자유 소프트웨어 목록",
     "topic": "학습·자료"
   },
   "Nutlope/hallmark": {
-    "what": "AI 느낌을 빼고 화면을 꾸미는 코딩 에이전트 스킬",
+    "what": "AI 느낌이 덜한 웹페이지를 만드는 디자인 에이전트 스킬",
     "topic": "영상·디자인"
   },
   "cursor/plugins": {
-    "what": "Cursor 플러그인 규격 및 공식 플러그인 모음",
-    "topic": "개발 도구"
-  },
-  "yetone/magpie": {
-    "what": "여러 AI 구독 요금제를 묶어 에이전트에서 쓰는 도구",
+    "what": "Cursor에서 쓰는 공식 플러그인 모음과 제작 규격",
     "topic": "AI 에이전트"
   },
+  "yetone/magpie": {
+    "what": "유료 AI 구독을 묶어 여러 에이전트에 나눠 쓰는 앱",
+    "topic": "AI 에이전트"
+  },
+  "HKUDS/Game-Anything": {
+    "what": "원하는 주제를 AI 학습 게임으로 만들어 즐기는 플랫폼",
+    "topic": "게임"
+  },
   "DeadInternetStudios/100x-engineer-skill": {
-    "what": "프롬프트를 검증된 실전 코드로 바꿔주는 에이전트 스킬",
+    "what": "결과물을 직접 검증·수정해 완성도를 높이는 에이전트 스킬",
     "topic": "AI 에이전트"
   },
   "google/GNM": {
-    "what": "매개변수 인체 모델과 인식 기술용 오픈 생태계",
+    "what": "얼굴과 전신 형상을 다루는 오픈소스 3D 인체 모델 도구",
+    "topic": "영상·디자인"
+  },
+  "saadkamal/opensky": {
+    "what": "음성이나 글로 PC 화면을 대신 조작하는 AI 데스크톱 앱",
+    "topic": "AI 에이전트"
+  },
+  "51bodila/all-uncensored-ai": {
+    "what": "PC 사양에 맞는 무검열 로컬 AI를 골라 설치하는 도구",
     "topic": "AI 모델"
   },
   "janestreet/agent_skills": {
-    "what": "AI 에이전트에서 사용하는 스킬 모음",
+    "what": "챗봇을 질문식 개인 교사로 만드는 에이전트 스킬 모음",
     "topic": "AI 에이전트"
   },
   "nvdriver/nvdriver": {
-    "what": "리눅스용 NVIDIA 그래픽카드 오픈소스 커널 드라이버",
+    "what": "리눅스용 오픈소스 NVIDIA 그래픽카드 커널 드라이버",
     "topic": "OS·기기"
   },
   "kingcharleslzy-ai/dsh-purge": {
-    "what": "DeepSeek 도구 환경의 진단·백업·프롬프트 관리판",
+    "what": "DeepSeek Harness 설정·프롬프트 관리 플러그인",
     "topic": "AI 에이전트"
   },
   "Alishahryar1/free-claude-code": {
-    "what": "여러 코딩 에이전트를 무료 토큰으로 쓰게 해주는 도구",
-    "topic": "AI 에이전트"
+    "what": "코딩 에이전트를 여러 무료·유료 AI 모델에 연결하는 도구",
+    "topic": "AI 모델"
   },
   "realidkroo/Mochy-Music": {
-    "what": "깔끔한 디자인의 음악 재생 앱",
+    "what": "안드로이드용 무료 오픈소스 유튜브 뮤직 스트리밍 앱",
     "topic": "앱·생활"
   },
   "langbot-app/LangBot": {
-    "what": "메신저와 채팅에서 동작하는 AI 에이전트 봇 플랫폼",
+    "what": "슬랙·디스코드 등 채팅 앱에 AI 봇을 붙여주는 플랫폼",
     "topic": "AI 에이전트"
   },
   "Thysrael/Horizon": {
-    "what": "불필요한 정보를 걸러주는 개인 맞춤형 AI 뉴스 레이더",
+    "what": "여러 채널의 뉴스를 AI로 걸러 매일 요약해 주는 도구",
     "topic": "앱·생활"
   },
+  "mxhm11cr/WSM": {
+    "what": "Windows에서 맥 앱을 개별 창으로 실행하는 도구",
+    "topic": "OS·기기"
+  },
+  "azakhary/humanoit": {
+    "what": "웹에서 인체·헤어·의상을 만드는 오픈소스 3D 캐릭터 편집기",
+    "topic": "영상·디자인"
+  },
   "cathrynlavery/diagram-design": {
-    "what": "코딩 에이전트용 HTML·SVG 도표 디자인 도구",
+    "what": "54종 다이어그램을 웹 파일로 그려주는 에이전트 스킬",
     "topic": "영상·디자인"
   },
   "trimstray/the-book-of-secret-knowledge": {
-    "what": "개발 매뉴얼, 치트시트, 유용한 도구 링크 모음",
+    "what": "시스템·보안 관리자를 위한 매뉴얼·도구·치트시트 모음",
     "topic": "학습·자료"
   },
   "anomalyco/opencode": {
-    "what": "오픈소스 AI 코딩 에이전트",
+    "what": "터미널과 데스크톱에서 쓰는 오픈소스 코딩 AI 에이전트",
     "topic": "AI 에이전트"
   },
   "VUILabsAI/Luna-Translator": {
-    "what": "웹과 모바일을 지원하는 실시간 음성 동시통역 앱",
+    "what": "웹·모바일·PC에서 쓰는 실시간 음성 동시통역 도구",
     "topic": "앱·생활"
   },
   "jesdga95/basalt": {
-    "what": "NVIDIA Blackwell GPU용 로컬 AI 추론 엔진",
+    "what": "NVIDIA Blackwell GPU용 로컬 AI 모델 실행기",
     "topic": "AI 모델"
   },
   "anefzaoui/misterdownloadmanager": {
-    "what": "Windows, Mac, Linux용 오픈소스 다운로드 관리자",
+    "what": "토렌트와 브라우저 확장을 지원하는 멀티플랫폼 파일 다운로더",
     "topic": "앱·생활"
   },
   "google-gemini/demolab": {
-    "what": "Gemini 모델 데모 제작·재현용 스킬과 프롬프트 모음",
-    "topic": "AI 모델"
+    "what": "웹 디자인과 심층 조사용 Gemini 에이전트 스킬 모음",
+    "topic": "AI 에이전트"
+  },
+  "ACE-Music/ACE-Music-V1-Flash": {
+    "what": "내 컴퓨터에서 가사와 설명으로 노래를 만드는 음악 생성 AI",
+    "topic": "영상·디자인"
   },
   "h4ckf0r0day/obscura": {
-    "what": "AI 에이전트와 웹 수집용 화면 없는 브라우저",
+    "what": "AI 에이전트와 웹 수집용 경량 헤드리스 브라우저",
     "topic": "개발 도구"
   },
   "KnifeLemon/Filee": {
-    "what": "300종 이상 형식을 오프라인 변환하는 오픈소스 도구",
+    "what": "300여 가지 파일 형식을 오프라인에서 변환하는 앱",
     "topic": "앱·생활"
   },
   "concord-net/FlClash": {
-    "what": "여러 플랫폼에서 쓰는 오픈소스 프록시 클라이언트",
+    "what": "PC와 모바일에서 쓰는 오픈소스 프록시 클라이언트",
     "topic": "OS·기기"
   },
   "google-research/harness2": {
-    "what": "AI 에이전트 시스템을 반복 개선하는 오픈소스 프레임워크",
+    "what": "AI 에이전트의 도구·프롬프트를 반복 개선하는 프레임워크",
     "topic": "AI 에이전트"
   },
   "yt-dlp/yt-dlp": {
-    "what": "명령줄에서 영상과 음성을 내려받는 도구",
+    "what": "수천 개 사이트의 영상·음성을 받는 명령줄 다운로더",
     "topic": "앱·생활"
   },
   "togg53192-cmd/jailbreaks": {
-    "what": "AI 모델의 제한을 우회하는 프롬프트 모음",
+    "what": "여러 AI 모델의 시스템·탈옥 프롬프트 모음집",
     "topic": "AI 모델"
   },
+  "yetone/alma": {
+    "what": "여러 코딩 AI 에이전트를 채팅으로 관리하는 멀티플랫폼 앱",
+    "topic": "AI 에이전트"
+  },
   "HKUDS/CLI-Anything": {
-    "what": "일반 소프트웨어를 AI 에이전트용 명령줄 도구로 바꾸는 도구",
+    "what": "소프트웨어를 AI 에이전트가 쓰게 명령줄로 감싸는 도구",
     "topic": "AI 에이전트"
   },
   "JuneYaooo/rea-video": {
-    "what": "영상을 장면별로 분석해 제작 방식과 재현법을 정리하는 도구",
+    "what": "영상을 샷 단위로 분석해 제작 방식과 복제법을 정리하는 도구",
     "topic": "영상·디자인"
   },
   "emilkowalski/skills": {
-    "what": "디자이너와 엔지니어를 위한 작업 스킬 모음",
-    "topic": "AI 에이전트"
-  },
-  "bilalgursen/liquid-glass": {
-    "what": "유리 굴절 효과가 적용된 React 화면 부품 모음",
+    "what": "UI와 애니메이션 품질을 높이는 디자인 에이전트 스킬",
     "topic": "영상·디자인"
   },
-  "RxinnotRstar/Rxinns-video-museum": {
-    "what": "기이한 영상을 모아 정리한 웹 아카이브",
+  "bilalgursen/liquid-glass": {
+    "what": "React용 유리 질감 WebGL UI 컴포넌트 모음",
     "topic": "영상·디자인"
   },
   "HeyPuter/everything": {
-    "what": "기존 소프트웨어를 새로 구현해 공개하는 프로젝트",
+    "what": "오피스·협업·그래픽 등 상용 SW의 오픈소스 대체 앱 모음",
     "topic": "앱·생활"
   },
+  "RxinnotRstar/Rxinns-video-museum": {
+    "what": "구하기 어려운 중국 인터넷 밈 영상을 모아 둔 아카이브",
+    "topic": "학습·자료"
+  },
+  "future-agi/omega": {
+    "what": "장시간 자율 실행되는 AI 에이전트 팀 구축 도구",
+    "topic": "AI 에이전트"
+  },
+  "doorlessai/explainer-video": {
+    "what": "유명 유튜브 스타일 설명 영상을 코드로 제작하는 도구",
+    "topic": "영상·디자인"
+  },
   "521xueweihan/HelloGitHub": {
-    "what": "입문용 오픈소스 프로젝트를 소개하는 모음집",
+    "what": "입문자용 흥미로운 오픈소스 프로젝트를 매달 소개하는 모음집",
     "topic": "학습·자료"
   },
   "vinta/awesome-python": {
-    "what": "용도별 Python 도구와 라이브러리를 정리한 목록",
+    "what": "파이썬 프레임워크와 라이브러리 추천 목록 모음",
     "topic": "학습·자료"
   },
   "clash-verge-rev/clash-verge-rev": {
-    "what": "Windows·macOS·Linux용 프록시 설정 프로그램",
+    "what": "Windows·macOS·Linux용 프록시 관리 프로그램",
     "topic": "OS·기기"
   },
   "farion1231/cc-switch": {
-    "what": "여러 AI 코딩 도구를 통합 관리하는 데스크톱 앱",
+    "what": "여러 AI 코딩 도구의 설정과 API를 한곳에서 전환하는 앱",
     "topic": "AI 에이전트"
   },
   "OpenMontageInc/OpenMontage": {
-    "what": "문장 지시로 영상을 기획하고 제작·편집하는 AI 도구",
+    "what": "자연어 지시로 대본부터 편집까지 영상을 자동 제작하는 도구",
     "topic": "영상·디자인"
   },
   "shanraisshan/claude-code-best-practice": {
-    "what": "Claude Code 활용과 에이전트 개발 모범 사례",
+    "what": "Claude Code 활용법과 에이전트 설계 사례 모음",
     "topic": "학습·자료"
   },
-  "experientiallabs/experiential": {
-    "what": "AI 모델 비용을 줄이고 맞춤 모델을 학습하는 중계 도구",
+  "dkaraush/tinyasr": {
+    "what": "기기에서 가볍게 구동되는 다국어 음성 인식 모델과 라이브러리",
     "topic": "AI 모델"
   },
   "0x0funky/agent-sprite-forge": {
-    "what": "요청으로 2D 게임 그래픽과 웹 게임을 만드는 스킬",
+    "what": "요청으로 2D 게임 캐릭터·배경·웹 게임을 만드는 도구",
     "topic": "게임"
   },
+  "experientiallabs/experiential": {
+    "what": "여러 AI 모델을 하나로 연결하고 비용을 관리하는 게이트웨이",
+    "topic": "AI 모델"
+  },
   "multica-ai/andrej-karpathy-skills": {
-    "what": "Claude Code 코딩 실수를 줄이는 지침 파일",
+    "what": "Claude Code의 코딩 실수를 줄이는 지침 파일",
     "topic": "AI 에이전트"
   },
   "paperclipai/paperclip": {
-    "what": "업무용 AI 에이전트를 통합 관리하는 오픈소스 앱",
+    "what": "여러 AI 에이전트를 조직처럼 관리하고 지휘하는 업무 앱",
     "topic": "AI 에이전트"
   },
   "msitarzewski/agency-agents": {
-    "what": "분야별 전문가 역할을 갖춘 AI 에이전트 모음",
+    "what": "직무별 AI 에이전트 페르소나 모음과 설치 데스크톱 앱",
     "topic": "AI 에이전트"
   },
-  "dkaraush/tinyasr": {
-    "what": "75개 언어를 지원하는 경량 다국어 음성 인식 모델",
-    "topic": "AI 모델"
+  "sai2fast/zword": {
+    "what": "AI 에이전트용 실행 파일 역분석 및 디컴파일 엔진",
+    "topic": "개발 도구"
   },
   "Minglink/dsh-infinite-gen-n": {
-    "what": "DeepSeek Harness용 모델 제한 해제 플러그인",
+    "what": "DeepSeek Harness의 응답 거부를 우회하는 플러그인",
     "topic": "AI 모델"
   },
-  "xerj-org/xerj": {
-    "what": "AI 에이전트용 통합 문서 검색 엔진 및 메모리 서버",
-    "topic": "AI 에이전트"
-  },
   "avelino/awesome-go": {
-    "what": "Go 언어 프레임워크와 라이브러리를 정리한 목록",
+    "what": "Go 언어 프레임워크·라이브러리·소프트웨어 추천 목록",
     "topic": "학습·자료"
   },
-  "Eynnzerr/TelemetryCleaner": {
-    "what": "루팅 없이 안드로이드 데이터 수집 앱을 지우는 도구",
-    "topic": "OS·기기"
-  },
-  "cloudspannerecosystem/spannercg": {
-    "what": "코딩 에이전트에 코드 구조를 알려주는 분석 도구",
+  "xerj-org/xerj": {
+    "what": "AI 에이전트용 로컬 통합 검색 엔진 및 MCP 서버",
     "topic": "AI 에이전트"
   },
+  "Eynnzerr/TelemetryCleaner": {
+    "what": "중국판 안드로이드의 선탑재 정보수집 모듈을 지우는 앱",
+    "topic": "OS·기기"
+  },
+  "lymvista/DeskDive": {
+    "what": "AI가 PC 화면을 보고 직접 조작하게 해주는 도구",
+    "topic": "AI 에이전트"
+  },
+  "anomalyco/bloodshot": {
+    "what": "코드로 3D 영상·모션·편집·음향을 만드는 영화 제작 도구",
+    "topic": "영상·디자인"
+  },
+  "21ar/open-ui": {
+    "what": "500여 개 앱의 실제 UI 움직임 영상과 디자인 가이드 모음",
+    "topic": "영상·디자인"
+  },
+  "context-dot-dev/blood-browser": {
+    "what": "크로미움 없이 단일 파일로 쓰는 웹 수집·자동화용 브라우저",
+    "topic": "개발 도구"
+  },
+  "Bndrwe/bob": {
+    "what": "AI 에이전트가 3D 모델·조명·영상을 만드는 경량 엔진",
+    "topic": "영상·디자인"
+  },
+  "RitOnchain/awesome-claude-trading": {
+    "what": "Claude로 퀀트 매매 전략을 배우고 검증하는 무료 학습 자료",
+    "topic": "학습·자료"
+  },
+  "mrnote-ai/MRNote": {
+    "what": "메모·캔버스와 오피스·PDF 문서를 합친 AI 협업 공간",
+    "topic": "앱·생활"
+  },
+  "NVlabs/nanolize": {
+    "what": "코드를 짧게 다시 짜고 기획서로 영상도 만드는 AI 에이전트 도구",
+    "topic": "개발 도구"
+  },
+  "cloudspannerecosystem/spannercg": {
+    "what": "팀 전체 코드 구조를 정리해 코딩 에이전트가 함께 조회하는 도구",
+    "topic": "AI 에이전트"
+  },
+  "openai/mcpfs": {
+    "what": "MCP 서버 도구를 Linux 파일시스템처럼 연결해 쓰는 도구",
+    "topic": "AI 에이전트"
+  },
+  "GuangYiDing/OPPO-Pad-Mini-macOS-Release": {
+    "what": "OPPO Pad Mini용 macOS 부팅 이미지와 듀얼부팅 안내",
+    "topic": "OS·기기"
+  },
+  "Misakago/langcore-live2d-studio": {
+    "what": "웹캠 얼굴 인식으로 2D 캐릭터를 움직이는 애니메이션 도구",
+    "topic": "영상·디자인"
+  },
+  "51bodila/quant-trading-math": {
+    "what": "자동매매 봇에 쓰는 퀀트 수학 공식과 검증된 파이썬 함수 모음",
+    "topic": "금융"
+  },
+  "jasersandi/AI-Girlfriend-Photo-Video-Generator": {
+    "what": "유료 성인 AI 연인 사진·영상 생성 사이트 홍보 목록",
+    "topic": "제외"
+  },
+  "xikhar/pixelcore": {
+    "what": "AI 에이전트가 조명·움직임 있는 픽셀 아트를 만드는 스킬",
+    "topic": "영상·디자인"
+  },
+  "QwenLM/Qwen-SVG": {
+    "what": "그림·영상·글자·소리를 하나의 SVG 파일 코드로 생성하는 기술",
+    "topic": "AI 모델"
+  },
   "ibelick/skills": {
-    "what": "AI 에이전트로 결과물을 만들기 위한 스킬 모음",
+    "what": "AI 에이전트의 UI 디자인·제품 영상 제작 스킬 모음",
+    "topic": "영상·디자인"
+  },
+  "anshpay/simbox": {
+    "what": "코딩 에이전트가 앱 버그를 재현·검증하는 테스트 도구",
+    "topic": "개발 도구"
+  },
+  "stencil-hq/tern": {
+    "what": "창을 닫아도 작업이 유지되고 여러 기기에서 쓰는 터미널",
+    "topic": "개발 도구"
+  },
+  "MiniMax-AI/MFlashKV": {
+    "what": "GPU 등 가속기가 NVMe SSD를 직접 읽고 쓰는 라이브러리",
+    "topic": "OS·기기"
+  },
+  "RitOnchain/awesome-free-ai-apis": {
+    "what": "무료로 쓸 수 있는 AI 모델 API와 한도·설정 정리 목록",
+    "topic": "AI 모델"
+  },
+  "Covex-Code/covex-neuron": {
+    "what": "AWS Trainium용 오픈소스 LLM 추론 엔진",
+    "topic": "AI 모델"
+  },
+  "PycKamil/skyfall": {
+    "what": "화면을 로컬로 분석해 확인 후 조작하는 macOS 에이전트",
+    "topic": "AI 에이전트"
+  },
+  "petergpt/cpp-3d-styles": {
+    "what": "C++ 코드로 만든 3D 애니메이션 스타일·단편 영상 모음",
+    "topic": "영상·디자인"
+  },
+  "LiteLoaderCC/LiteloaderCC": {
+    "what": "Claude 데스크톱 앱용 경량 플러그인 프레임워크",
+    "topic": "개발 도구"
+  },
+  "emberian/swarmholler": {
+    "what": "도서·논문 목록을 오프라인 검색하고 내려받는 도구",
+    "topic": "앱·생활"
+  },
+  "Rover1218/PixelPerch": {
+    "what": "Windows용 다이내믹 아일랜드와 유리 독·검색 도구",
+    "topic": "OS·기기"
+  },
+  "erkamyaman/sleepytoken": {
+    "what": "남은 AI 구독 한도로 밤새 아이디어를 구현하는 도구",
+    "topic": "AI 에이전트"
+  },
+  "QwinkleTee/fastsh": {
+    "what": "Windows AI 코딩 에이전트용 명령 실행기·MCP 서버",
+    "topic": "AI 에이전트"
+  },
+  "SirilLM/siri-llm": {
+    "what": "Siri 질의응답·이미지 생성을 다른 LLM으로 바꾸는 도구",
+    "topic": "AI 모델"
+  },
+  "nexu-io/opentv": {
+    "what": "AI 에이전트로 숏드라마와 모션 코믹을 만드는 도구",
+    "topic": "영상·디자인"
+  },
+  "larp-more-better/larp-more-better": {
+    "what": "Xbox Series 게임용 Windows 호환 실행 런타임",
+    "topic": "게임"
+  },
+  "Aditya1404Sal/wasmdroid": {
+    "what": "브라우저 탭에서 안드로이드 OS를 실행하는 가상 환경",
+    "topic": "OS·기기"
+  },
+  "TiElixir/blender-anything": {
+    "what": "휴대폰 영상으로 실제 공간을 Blender 3D로 복원하는 스킬",
+    "topic": "영상·디자인"
+  },
+  "atomsprout/vphone-windows": {
+    "what": "Windows에서 가상 iOS를 창으로 실행하는 에뮬레이터",
+    "topic": "OS·기기"
+  },
+  "anthropics/crypto-notes": {
+    "what": "암호학 연구 관련 초안과 작업 아이디어를 모은 메모",
+    "topic": "학습·자료"
+  },
+  "aliumutidiz/frame-rust": {
+    "what": "Windows용 라이브 배경화면 및 데스크톱 위젯 앱",
+    "topic": "OS·기기"
+  },
+  "Cosmo/pectin": {
+    "what": "라즈베리 파이 5에 macOS를 직접 설치해 실행하는 도구",
+    "topic": "OS·기기"
+  },
+  "shengshu-ai/Vidu-S3": {
+    "what": "실시간 아바타 대화와 영상 편집을 지원하는 AI 모델",
+    "topic": "영상·디자인"
+  },
+  "zhinea/tinydroid": {
+    "what": "가상 머신 없이 가볍게 안드로이드 앱을 실행하는 호환 계층",
+    "topic": "OS·기기"
+  },
+  "datawhalechina/how-agentic": {
+    "what": "AI 에이전트 설계와 구현을 단계별로 익히는 학습서",
+    "topic": "학습·자료"
+  },
+  "lostfnm/hotd0g": {
+    "what": "iOS 앱 격리를 우회해 내부 파일을 읽고 쓰는 취약점 분석",
+    "topic": "OS·기기"
+  },
+  "everettjf/PocketNT": {
+    "what": "안드로이드에서 Windows 프로그램을 직접 실행하는 도구",
+    "topic": "OS·기기"
+  },
+  "Taichu-AI/ZDTaichu5.1-4B": {
+    "what": "물리 공간 이해와 로봇 제어를 위한 오픈소스 멀티모달 모델",
+    "topic": "AI 모델"
+  },
+  "Minglink/Antigravity-jailbreak": {
+    "what": "AI 모델의 응답 거부와 안전 필터를 우회하는 프록시 도구",
+    "topic": "AI 모델"
+  },
+  "museaigen/awesome-muse-prompts": {
+    "what": "이미지·영상 생성용 Muse AI 프롬프트 모음집",
+    "topic": "영상·디자인"
+  },
+  "anomalyco/tear": {
+    "what": "동시성과 상태 버그를 찾아내는 모델 기반 테스트 도구",
+    "topic": "개발 도구"
+  },
+  "recompdev/tequila": {
+    "what": "RTX 그래픽카드용 Windows 그래픽 호환 실행기와 런처",
+    "topic": "게임"
+  },
+  "nvdriver/nvdriver-windows": {
+    "what": "오픈소스로 개발 중인 Windows용 NVIDIA 드라이버",
+    "topic": "OS·기기"
+  },
+  "khanhduytran0/3uFPSync": {
+    "what": "스토어에서 내려간 iOS 앱을 계속 쓰게 인증을 설치하는 스크립트",
+    "topic": "OS·기기"
+  },
+  "SamG-Coder/ProcThreeTree": {
+    "what": "브라우저에서 3D 나무와 자연 배경을 만드는 제작 도구",
+    "topic": "영상·디자인"
+  },
+  "cayden970207/nb3-pixel-craft": {
+    "what": "AI가 게임용 픽셀 아트 캐릭터와 소품을 그려주는 도구",
+    "topic": "영상·디자인"
+  },
+  "BilibiliSponsorBlock/plugin": {
+    "what": "비리비리 영상의 광고와 오프닝을 자동으로 건너뛰는 확장",
+    "topic": "앱·생활"
+  },
+  "huami1314/Facet": {
+    "what": "iOS 카드 디자인·아이콘·상태바를 꾸미는 시스템 도구",
+    "topic": "OS·기기"
+  },
+  "anomalyco/darkline": {
+    "what": "계정 없이 내 기기에서 쓰는 무료 PDF 열람·편집 도구",
+    "topic": "앱·생활"
+  },
+  "CMToolbox/WARP.yaml": {
+    "what": "Cloudflare WARP를 프록시 구독 링크로 만드는 도구",
+    "topic": "OS·기기"
+  },
+  "luka0x12/Lyra": {
+    "what": "단일 그래픽카드로 직접 학습한 소형 언어 모델과 도구",
+    "topic": "AI 모델"
+  },
+  "mirabase/mirabase": {
+    "what": "여러 AI 에이전트가 파일과 장기 기억을 공유하는 시스템",
+    "topic": "AI 에이전트"
+  },
+  "andrew-babo/gflow4ai": {
+    "what": "AI 에이전트로 Google Flow 이미지·영상을 만드는 앱",
+    "topic": "영상·디자인"
+  },
+  "rysana-os/ftlc": {
+    "what": "자체 런타임과 플러그인을 지원하는 C·C++ 컴파일러",
+    "topic": "개발 도구"
+  },
+  "superdesk-one/superdesk": {
+    "what": "토큰화 주식·실제 주가와 암호화폐 시황을 비교하는 도구",
+    "topic": "금융"
+  },
+  "yushu-ing/MacOverseas": {
+    "what": "Mac의 Apple AI·Siri·지도·뉴스 지역 제한 해제 앱",
+    "topic": "OS·기기"
+  },
+  "rustyardorg/rustyard": {
+    "what": "기존 앱의 Rust 대체 프로그램을 찾고 설치하는 앱 스토어",
+    "topic": "개발 도구"
+  },
+  "mikutyan4/P-Accept": {
+    "what": "학회 논문 초안의 채택 가능성을 비교·평가하는 도구",
+    "topic": "학습·자료"
+  },
+  "gogoymh/ontology-anything": {
+    "what": "문서·이미지·영상에서 검증된 관계형 지식 데이터를 추출하는 엔진",
+    "topic": "개발 도구"
+  },
+  "zhenbai123/GPT-code-video-skills": {
+    "what": "영상을 프레임별로 분석해 프롬프트와 코드로 복제하는 스킬 모음",
+    "topic": "영상·디자인"
+  },
+  "thom-heinrich/piratecontextprotocol": {
+    "what": "링크 하나로 무료 챗봇에 화면 공유·파일·기억 기능을 잇는 앱",
+    "topic": "AI 에이전트"
+  },
+  "canaone-ca/canada-one": {
+    "what": "캐나다 정착을 돕는 9개 미니 앱과 영어·러시아어 생활 안내서",
+    "topic": "앱·생활"
+  },
+  "warpdotdev/open-factory-spec": {
+    "what": "협업 AI 에이전트 작업 체계를 YAML·문서로 정의하는 공개 규격",
+    "topic": "AI 에이전트"
+  },
+  "vunokfertoas/codex-jailbreak": {
+    "what": "Codex CLI의 승인·샌드박스·지침 제한을 해제하는 설정 도구",
+    "topic": "AI 모델"
+  },
+  "igorsyrbu/openboard": {
+    "what": "계정 없이 PC에 저장하는 1인용 칸반 프로젝트 관리 앱",
+    "topic": "앱·생활"
+  },
+  "KrisWuli006/k-graph-saas": {
+    "what": "문서·웹을 지식 그래프로 묶어 출처별 답변을 주는 지식베이스",
+    "topic": "AI 에이전트"
+  },
+  "fournarin/claymation": {
+    "what": "브라우저에서 그림이나 설명으로 클레이 스톱모션 영상을 만드는 도구",
+    "topic": "영상·디자인"
+  },
+  "IA-pour-adultes/ai-best-video-tool": {
+    "what": "성인용 AI 사진·영상 생성 유료 사이트를 홍보하는 빈 저장소",
+    "topic": "제외"
+  },
+  "facebookresearch/universal-brain": {
+    "what": "뇌파·뇌영상 5종 기기 신호를 통합 분석하는 범용 AI 모델",
+    "topic": "AI 모델"
+  },
+  "11charts/11charts-app": {
+    "what": "Windows·Mac용 무료 암호화폐 호가·체결 흐름 차트 앱",
+    "topic": "금융"
+  },
+  "pingdotgg/t3os": {
+    "what": "남는 PC를 AI 에이전트 전용으로 쓰는 화면 없는 운영체제",
+    "topic": "OS·기기"
+  },
+  "Sudhendra/pretrain-index": {
+    "what": "AI 모델 사전학습 기법과 논문 출처를 정리한 지식 모음집",
+    "topic": "학습·자료"
+  },
+  "EL4CTEO/rust-blender-mcp": {
+    "what": "AI가 Blender에서 3D 제작·렌더링을 하도록 잇는 도구",
+    "topic": "영상·디자인"
+  },
+  "RitOnchain/opentick": {
+    "what": "가입 없이 쓰는 가벼운 오픈소스 금융 차트·모의투자 터미널",
+    "topic": "금융"
+  },
+  "NarYuki/Droidmony": {
+    "what": "루팅 없이 안드로이드폰에서 HarmonyOS를 실행하는 앱",
+    "topic": "OS·기기"
+  },
+  "seeARMS/keystone": {
+    "what": "UniFi Protect 카메라용 무료 AI 검색·감지 소프트웨어",
+    "topic": "OS·기기"
+  },
+  "anomalyco/baku": {
+    "what": "에이전트가 안전하게 조작하는 화면 없는 Blender 도구",
+    "topic": "영상·디자인"
+  },
+  "google-deepmind/formal-papers": {
+    "what": "수학·컴퓨터 과학 논문의 Lean 4 형식 검증 모음",
+    "topic": "학습·자료"
+  },
+  "MiG-NJU/MiniSkydive": {
+    "what": "음성을 듣고 화면을 보며 실시간으로 조작하는 데스크톱 AI 에이전트",
+    "topic": "AI 에이전트"
+  },
+  "O2eg/prompt-and-agent-engineering": {
+    "what": "프롬프트 작성과 AI 코딩 에이전트 개발 실무 가이드 및 스킬 모음",
+    "topic": "학습·자료"
+  },
+  "markmini1234/ARTEX-Ultra": {
+    "what": "정책 검증·감사 기능을 갖춘 자율 모의해킹 AI 에이전트 플랫폼",
+    "topic": "AI 에이전트"
+  },
+  "brocketdesign/cat-cursor": {
+    "what": "마우스 포인터를 움직이는 고양이 등 동물로 바꾸는 데스크톱 앱",
+    "topic": "앱·생활"
+  },
+  "constantterm/gln": {
+    "what": "랭글랜즈·리만 가설 등 수학 난제를 다루는 Lean 파일",
+    "topic": "학습·자료"
+  },
+  "copymuse/iReloc": {
+    "what": "아이폰·아이패드용 가상 GPS 위치 시뮬레이션 도구",
+    "topic": "OS·기기"
+  },
+  "cihataykas/talktofit-3d-exercises": {
+    "what": "남녀 3D 모델로 자세와 근육을 확인하는 684가지 운동 동작 뷰어",
+    "topic": "앱·생활"
+  },
+  "51bodila/101-percent-of-astra-6.3": {
+    "what": "GPT-6.3 Astra용 Codex 스킬 16종과 규칙 묶음",
+    "topic": "AI 에이전트"
+  },
+  "web-casa/divemakeup": {
+    "what": "화면을 보며 음성 명령을 수행하거나 위치를 짚어 주는 데스크톱 AI",
     "topic": "AI 에이전트"
   },
   "VRonGitHub/RustCord": {
-    "what": "웹 엔진 없이 만든 가벼운 Discord 데스크톱 앱",
+    "what": "브라우저 엔진 없는 비공식 Discord 데스크톱 앱",
     "topic": "앱·생활"
   },
   "renzyxreal/WacOS": {
-    "what": "Windows 11 화면을 macOS처럼 바꾸는 꾸미기 앱",
+    "what": "Windows 11을 macOS 화면·기본 앱으로 꾸미는 프로그램",
     "topic": "OS·기기"
   },
   "BreadJS/elnino": {
-    "what": "PS5 펌웨어 버전별 탈옥을 지원하는 웹 도구",
+    "what": "PS5 펌웨어 14.00~14.42용 웹 브라우저 탈옥 도구",
     "topic": "OS·기기"
   },
   "pepedd864/open-remote": {
-    "what": "계정 없이 로컬 연결을 지원하는 원격 데스크톱 앱",
+    "what": "로컬 직결·자체 서버를 지원하는 크로스 플랫폼 원격 데스크톱",
     "topic": "OS·기기"
   },
   "xuliang2024/lowb": {
-    "what": "AI 구독 및 API 중계 가격을 비교·추적하는 도구",
+    "what": "AI 구독 계정·API 중계 가격과 가동률을 비교하는 추적 도구",
     "topic": "앱·생활"
   },
+  "huami1314/WCLab": {
+    "what": "탈옥 없이 아이폰 위챗의 실험 기능을 켜고 끄는 도구",
+    "topic": "OS·기기"
+  },
   "xirtus/Mapsynth": {
-    "what": "수학적 방식으로 텍스처 이미지를 생성하는 도구",
+    "what": "사진 대신 수학 시뮬레이션으로 만드는 3D 재질 텍스처",
     "topic": "영상·디자인"
   },
   "starixs/StarDive": {
-    "what": "OpenAI Skydive·Freefall 대체 오픈소스 앱",
-    "topic": "앱·생활"
-  },
-  "hejingzhouai/geminidock": {
-    "what": "macOS Gemini 앱을 연결하는 백그라운드 에이전트",
+    "what": "음성·텍스트로 화면을 제어하는 데스크톱 AI 에이전트",
     "topic": "AI 에이전트"
-  },
-  "huami1314/WCLab": {
-    "what": "탈옥 없이 iPhone WeChat의 실험 기능을 켜고 끄는 도구",
-    "topic": "앱·생활"
   }
 }

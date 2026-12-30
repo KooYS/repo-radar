@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { plain } from './github.ts';
 import { usable } from './lines.ts';
 
 test('keeps only lines that fit the page', () => {
@@ -12,4 +13,9 @@ test('keeps only lines that fit the page', () => {
     { n: 9, ...ok },
   ];
   assert.deepEqual(usable(['a/a', 'b/b', 'c/c', 'd/d'], items), { 'a/a': ok });
+});
+
+test('keeps what a README says only in a banner', () => {
+  const banner = 'Turns a written brief into a film with coding agents';
+  assert.equal(plain(`<p>\n<img src="a.svg"\n alt="${banner}"></p>\n<img alt="Docs" src="b.svg">\n![CI](c.svg)\n# Title\n`).trim(), `${banner}\n# Title`);
 });

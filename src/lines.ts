@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { DatabaseSync } from 'node:sqlite';
 import { openDb, WINDOW } from './db.ts';
 import { askJson } from './gemini.ts';
-import { describe } from './github.ts';
+import { readme } from './github.ts';
 import { rankByGain, rankRookies, type Ranked } from './rank.ts';
 
 /** How many repos of each ranking get a picture and a summary. */
@@ -11,6 +11,8 @@ export const TOP = 10;
 const SHOWN = 110;
 /** Some more get a line, to make up for the hidden ones. */
 const SPARE = 10;
+/** Repos per request. */
+const BATCH = 20;
 
 export const TOPICS = ['AI 에이전트', 'AI 모델', '영상·디자인', '개발 도구', 'OS·기기', '앱·생활', '게임', '금융', '학습·자료'];
 /** Repos with this topic stay off the page. */
@@ -60,8 +62,11 @@ export function usable(names: string[], items: ({ n: number } & Line)[]): Record
 }
 
 async function askAbout(rules: string, repos: Ranked[]) {
-  const facts = await Promise.all(repos.map(async (r) => r.description || (await describe(r.name)).slice(0, 1500)));
-  const input = repos.map((r, i) => `${i + 1}. ${r.name} (${r.language ?? 'no code'}): ${facts[i]!.replace(/\s+/g, ' ')}`).join('\n');
+  // Descriptions alone are often a slogan, and a model then guesses from the name.
+  const texts = await Promise.all(repos.map((r) => readme(r.name, 2000)));
+  const input = repos
+    .map((r, i) => `<repo n="${i + 1}" name="${r.name}" language="${r.language ?? 'none'}">\ndescription: ${r.description ?? 'none'}\nreadme: ${texts[i]}\n</repo>`)
+    .join('\n');
   const reply = await askJson<{ items: ({ n: number } & Line)[] }>(rules, input, SCHEMA);
   return usable(repos.map((r) => r.name), reply.items);
 }
@@ -74,7 +79,7 @@ async function main() {
   const missing = () => shown.filter((r) => !lines[r.name]);
   for (let round = 0; round < 2 && missing().length; round++) {
     const todo = missing();
-    const batches = Array.from({ length: Math.ceil(todo.length / 40) }, (_, i) => todo.slice(i * 40, i * 40 + 40));
+    const batches = Array.from({ length: Math.ceil(todo.length / BATCH) }, (_, i) => todo.slice(i * BATCH, (i + 1) * BATCH));
     for (const result of await Promise.allSettled(batches.map((b) => askAbout(rules, b)))) {
       if (result.status === 'fulfilled') Object.assign(lines, result.value);
       else console.error(result.reason instanceof Error ? result.reason.message : result.reason);

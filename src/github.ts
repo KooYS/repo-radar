@@ -105,20 +105,34 @@ export async function fetchByIds(ids: string[]): Promise<Repo[]> {
   return found;
 }
 
+async function get(repo: string, path: string, accept = 'application/vnd.github+json') {
+  const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'user-agent': 'repo-radar', accept },
+    signal: AbortSignal.timeout(30_000),
+  });
+  // An empty repo has no tree and some repos have no README; the rest is still enough to go on.
+  if (res.status === 404 || res.status === 409) return null;
+  if (!res.ok) throw new Error(`GitHub HTTP ${res.status} for ${repo}${path}`);
+  return res;
+}
+
+/** README text without markup. Long image descriptions stay: some READMEs explain the project only in a banner. */
+export const plain = (markdown: string) =>
+  markdown
+    .replace(/<img\b[^>]*?\balt=(?:"([^"]{30,})"|'([^']{30,})')[^>]*>/g, (_, a?: string, b?: string) => `${a ?? b}\n`)
+    .replace(/!\[([^\]]{30,})\]\([^)]*\)/g, '$1\n')
+    .replace(/<!--[\s\S]*?-->|<[^>]*>|!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\]\(http[^)]*\)/g, ']')
+    .replace(/^\s*\n/gm, '');
+
+/** The start of the README, or nothing if there is none. */
+export const readme = async (repo: string, length: number) =>
+  plain((await (await get(repo, '/readme', 'application/vnd.github.raw+json'))?.text()) ?? '').slice(0, length);
+
 /** What a model needs to describe a repo: metadata, folder sizes and the start of the README. */
 export async function describe(repo: string): Promise<string> {
-  const get = async (path: string, accept = 'application/vnd.github+json') => {
-    const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
-      headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'user-agent': 'repo-radar', accept },
-      signal: AbortSignal.timeout(30_000),
-    });
-    // An empty repo has no tree and some repos have no README; the rest is still enough to go on.
-    if (res.status === 404 || res.status === 409) return null;
-    if (!res.ok) throw new Error(`GitHub HTTP ${res.status} for ${repo}${path}`);
-    return res;
-  };
-  const [meta, langs, tree, readme] = await Promise.all([
-    get(''), get('/languages'), get('/git/trees/HEAD?recursive=1'), get('/readme', 'application/vnd.github.raw+json'),
+  const [meta, langs, tree, text] = await Promise.all([
+    get(repo, ''), get(repo, '/languages'), get(repo, '/git/trees/HEAD?recursive=1'), readme(repo, 5000),
   ]);
   if (!meta) throw new Error(`${repo} is gone`);
   const m = (await meta.json()) as { description: string | null; topics?: string[]; license: { spdx_id: string } | null };
@@ -128,10 +142,6 @@ export async function describe(repo: string): Promise<string> {
     const dir = f.path.split('/').slice(0, -1).slice(0, 2).join('/') || f.path;
     folders.set(dir, (folders.get(dir) ?? 0) + 1);
   }
-  const text = ((await readme?.text()) ?? '')
-    .replace(/<[^>]*>|!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\]\(http[^)]*\)/g, ']')
-    .replace(/^\s*\n/gm, '');
   return [
     `repo: ${repo}`,
     `description: ${m.description}`,
@@ -139,6 +149,6 @@ export async function describe(repo: string): Promise<string> {
     `license: ${m.license?.spdx_id}`,
     `languages in bytes: ${JSON.stringify((await langs?.json()) ?? {}).slice(0, 400)}`,
     `folders and file counts: ${[...folders].map(([d, c]) => `${d}(${c})`).join(' ').slice(0, 2000)}`,
-    `readme:\n${text.slice(0, 5000)}`,
+    `readme:\n${text}`,
   ].join('\n');
 }

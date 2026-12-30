@@ -32,7 +32,7 @@ li:nth-child(n+5 of :not([hidden])) .tile .art{position:static;flex:none;width:1
 .topics{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .topics label{position:relative;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--soft);font-weight:700;font-size:15px;cursor:pointer}.topics small{font-size:13px;color:var(--dim)}
 .topics input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.topics label:has(:checked){background:var(--ink);color:var(--bg)}.topics :checked~small{color:inherit}.topics label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-section:not(:has(li:not([hidden]))){display:none}section:not(:has(li:not([hidden])))+section .more{display:none}
+section:not(:has(>ol>li:not([hidden]))){display:none}section:not(:has(>ol>li:not([hidden])))+section .more{display:none}
 h2.more{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:36px 0 12px}
 .rest{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:10px}
 .rest a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 12px;height:100%;padding:14px 16px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}

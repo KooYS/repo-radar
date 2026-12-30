@@ -50,10 +50,10 @@ function track(id: string, rows: Ranked[], starsOf: (r: Ranked) => string) {
 <span class="top"><span class="rank">${r.rank}</span><span>${stars}</span></span><strong>${esc(name)}</strong><span class="what">${what}</span><span class="art">${art}</span></button>
 <dialog aria-label="${esc(name)} 요약"><div class="cover"><div><span class="top"><span class="rank">${r.rank}</span><span>${stars}${r.gain === r.stars ? '' : ` <small>전체 ${count(r.stars)}</small>`}</span></span><h2>${esc(name)}</h2><p>${what}</p><small>${tags}</small></div><span class="art">${art}</span></div>
 <div class="brief">${n ? brief(n) : ''}</div>
-<div class="bar"><button type="button" data-go="-1">이전</button><button type="button" data-go="1">다음</button><a href="https://github.com/${esc(r.name)}">GitHub</a><button type="button" data-go="0" class="close">닫기</button></div></dialog></li>`;
+<div class="bar"><button type="button" data-go="-1">이전</button><button type="button" data-go="1">다음</button><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener">GitHub</a><button type="button" data-go="0" class="close">닫기</button></div></dialog></li>`;
   });
 
-  const more = rows.slice(TOP).map((r) => `<li data-topic="${topicOf(r)}"><a href="https://github.com/${esc(r.name)}"><strong>${esc(r.name.split('/')[1]!)}</strong><span class="stars">${starsOf(r)}</span><span class="line">${esc(lines[r.name]?.what ?? r.description ?? '')}</span></a></li>`);
+  const more = rows.slice(TOP).map((r) => `<li data-topic="${topicOf(r)}"><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener"><strong>${esc(r.name.split('/')[1]!)}</strong><span class="stars">${starsOf(r)}</span><span class="line">${esc(lines[r.name]?.what ?? r.description ?? '')}</span></a></li>`);
 
   const chips = ['', ...TOPICS].flatMap((t) => {
     const size = rows.filter((r) => !t || topicOf(r) === t).length;

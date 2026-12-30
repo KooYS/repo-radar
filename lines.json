@@ -874,5 +874,9 @@
   "fournarin/claymation": {
     "what": "웹에서 그리거나 에이전트로 클레이 애니메이션을 만드는 도구",
     "topic": "영상·디자인"
+  },
+  "anomalyco/darkline": {
+    "what": "오프라인으로 PDF를 읽고 편집·서명·변환하는 무료 앱",
+    "topic": "앱·생활"
   }
 }

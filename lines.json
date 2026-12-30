@@ -267,10 +267,6 @@
     "what": "결과물을 직접 검증·수정해 완성도를 높이는 에이전트 스킬",
     "topic": "AI 에이전트"
   },
-  "google/GNM": {
-    "what": "얼굴과 전신 형상을 다루는 오픈소스 3D 인체 모델 도구",
-    "topic": "영상·디자인"
-  },
   "saadkamal/opensky": {
     "what": "음성이나 글로 PC 화면을 대신 조작하는 AI 데스크톱 앱",
     "topic": "AI 에이전트"
@@ -691,10 +687,6 @@
     "what": "iOS 카드 디자인·아이콘·상태바를 꾸미는 시스템 도구",
     "topic": "OS·기기"
   },
-  "anomalyco/darkline": {
-    "what": "계정 없이 내 기기에서 쓰는 무료 PDF 열람·편집 도구",
-    "topic": "앱·생활"
-  },
   "CMToolbox/WARP.yaml": {
     "what": "Cloudflare WARP를 프록시 구독 링크로 만드는 도구",
     "topic": "OS·기기"
@@ -762,10 +754,6 @@
   "KrisWuli006/k-graph-saas": {
     "what": "문서·웹을 지식 그래프로 묶어 출처별 답변을 주는 지식베이스",
     "topic": "AI 에이전트"
-  },
-  "fournarin/claymation": {
-    "what": "브라우저에서 그림이나 설명으로 클레이 스톱모션 영상을 만드는 도구",
-    "topic": "영상·디자인"
   },
   "IA-pour-adultes/ai-best-video-tool": {
     "what": "성인용 AI 사진·영상 생성 유료 사이트를 홍보하는 빈 저장소",
@@ -878,5 +866,13 @@
   "starixs/StarDive": {
     "what": "음성·텍스트로 화면을 제어하는 데스크톱 AI 에이전트",
     "topic": "AI 에이전트"
+  },
+  "google/GNM": {
+    "what": "3D 얼굴·전신 모델과 사진·영상 3D 얼굴 복원 도구",
+    "topic": "영상·디자인"
+  },
+  "fournarin/claymation": {
+    "what": "웹에서 그리거나 에이전트로 클레이 애니메이션을 만드는 도구",
+    "topic": "영상·디자인"
   }
 }

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { artPath, type Note } from './card.ts';
 import { openDb } from './db.ts';
 import { listed, readLines, TOP, TOPICS, type Listed, type Track } from './lines.ts';
@@ -42,9 +42,9 @@ const changeOf = ({ move }: Listed): Change => (move === 'new' ? 'new' : !move ?
 function badge(r: Listed) {
   const change = changeOf(r);
   if (change === 'same') return '';
-  if (change === 'new') return '<span class="move new">NEW</span>';
+  if (change === 'new') return '<span class="move new"><b>NEW</b></span>';
   const n = Math.abs(r.move as number);
-  return `<span class="move ${change}" role="img" aria-label="${n}계단 ${change === 'up' ? '상승' : '하락'}">${change === 'up' ? '▲' : '▼'} ${n}</span>`;
+  return `<span class="move ${change}" role="img" aria-label="${n}계단 ${change === 'up' ? '상승' : '하락'}"><b>${n}</b></span>`;
 }
 const attrs = (r: Listed) => `data-topic="${topicOf(r)}" data-move="${changeOf(r)}"`;
 
@@ -71,12 +71,12 @@ function track(id: string, { rows, dropped }: Track, starsOf: (r: Listed) => str
 
   const chips = ['', ...TOPICS].flatMap((t) => {
     const size = rows.filter((r) => !t || topicOf(r) === t).length;
-    return size ? `<label><input type="radio" name="topic-${id}" autocomplete="off" value="${t}"${t ? '' : ' checked'}>${t || '전체'}<small>${size}</small></label>` : [];
+    return size ? `<label><input type="radio" name="topic-${id}" autocomplete="off" value="${t}"${t ? '' : ' checked'}><b>${t || '전체'}</b><small>${size}</small></label>` : [];
   });
 
   // Values with a ~ pick by change, the others by topic.
   const count = (c: Change) => rows.filter((r) => changeOf(r) === c).length;
-  const changes = ([['new', 'NEW', count('new')], ['up', '▲ 상승', count('up')], ['down', '▼ 하락', count('down')], ['gone', '빠짐', dropped.length]] as const)
+  const changes = ([['new', 'NEW', count('new')], ['up', '상승', count('up')], ['down', '하락', count('down')], ['gone', '빠짐', dropped.length]] as const)
     .filter(([, , n]) => n)
     .map(([c, label, n]) => `<label class="${c}"><input type="radio" name="topic-${id}" autocomplete="off" value="~${c}"><b>${label}</b><small>${n}</small></label>`);
   const changeBar = changes.length
@@ -98,6 +98,7 @@ ${more.join('\n')}
 }
 
 mkdirSync('site', { recursive: true });
+for (const icon of ['favicon.svg', 'icon.png']) copyFileSync(`src/${icon}`, `site/${icon}`);
 const parts: Record<string, string> = {
   date,
   gain: track('gain', tracks.gain, (r) => `★ +${comma(r.gain)}`),

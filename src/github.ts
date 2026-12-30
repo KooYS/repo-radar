@@ -16,7 +16,7 @@ async function graphql<T>(query: string, variables: Record<string, unknown> = {}
   if (!token) throw new Error('GITHUB_TOKEN is not set');
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
-    headers: { authorization: `Bearer ${token}`, 'user-agent': 'repo-radar' },
+    headers: { authorization: `Bearer ${token}`, 'user-agent': 'trending-repos' },
     body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(30_000),
   });
@@ -107,7 +107,7 @@ export async function fetchByIds(ids: string[]): Promise<Repo[]> {
 
 async function get(repo: string, path: string, accept = 'application/vnd.github+json') {
   const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
-    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'user-agent': 'repo-radar', accept },
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'user-agent': 'trending-repos', accept },
     signal: AbortSignal.timeout(30_000),
   });
   // An empty repo has no tree and some repos have no README; the rest is still enough to go on.

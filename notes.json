@@ -287,5 +287,238 @@
     "bad": "Unreal은 소스 수정까지만 검증됐다",
     "color": "#ff8a33",
     "idea": "game controller"
+  },
+  "stablyai/orca": {
+    "what": "내 AI 구독으로 여러 코딩 봇을 한곳에서 돌리는 도구",
+    "tags": [
+      "에이전트",
+      "데스크톱 앱",
+      "모바일 앱"
+    ],
+    "why": "쓰던 Claude Code나 Codex 같은 CLI 에이전트를 채팅과 터미널로 오가며 여러 작업 공간에서 동시에 굴린다. Slack이나 폰에서 일을 맡기고, 노트북을 덮어도 원격 서버나 클라우드 VM에서 이어서 돌린다.",
+    "parts": [
+      [
+        "데스크톱",
+        "Electron·TypeScript 앱과 OS별 네이티브 모듈"
+      ],
+      [
+        "모바일",
+        "iOS·Android 앱 (Swift·Kotlin 등)"
+      ],
+      [
+        "클라우드·원격",
+        "원격 서버·SSH·클라우드 VM 연동"
+      ]
+    ],
+    "flow": [
+      "기존 CLI 에이전트 연결",
+      "작업별 격리 공간 생성",
+      "채팅·터미널로 작업 지시",
+      "diff 검토 후 PR 정리",
+      "모바일 알림으로 응답"
+    ],
+    "good": "여러 코딩 에이전트를 동시에 돌리며 폰과 PC에서 함께 관리할 때",
+    "bad": "자체 AI 모델이 아니라 기존 구독과 CLI 에이전트를 직접 연결해 써야 한다",
+    "color": "#00a4b8",
+    "idea": "Black-and-white orca carrying three little robot worker bots on its back"
+  },
+  "ccch1mneyyy/dsh-Go": {
+    "what": "폰과 PC에서 여러 AI 코딩 에이전트를 쓰는 앱",
+    "tags": [
+      "에이전트",
+      "모바일 앱",
+      "데스크톱 앱"
+    ],
+    "why": "DeepSeek Harness나 Claude Code 같은 여러 에이전트를 한 앱에서 전환해 쓰고, 폰에서 직접 돌리거나 SSH로 컴퓨터에 붙일 수 있다. 여러 기기의 에이전트를 벌집 지도에 모아 동등하게 일을 나눈다.",
+    "parts": [
+      [
+        "앱 화면",
+        "Flutter (Android·iOS·HarmonyOS·데스크톱)"
+      ],
+      [
+        "실행 환경",
+        "내장 DSH와 Node 22·Linux 런타임"
+      ],
+      [
+        "원격 연결",
+        "SSH와 암호화된 LAN 게이트웨이"
+      ]
+    ],
+    "flow": [
+      "실행 위치와 에이전트 선택",
+      "API 키 등록 또는 SSH 연결",
+      "벌집 지도에서 작업 방 생성",
+      "기기를 오가며 작업과 대화"
+    ],
+    "good": "폰 하나로 여러 기기의 코딩 에이전트를 다룰 때",
+    "bad": "iOS·HarmonyOS는 직접 서명해 설치해야 하고, macOS판은 공증이 없으며 AGPL-3.0이다",
+    "color": "#8b2288",
+    "idea": "Honeycomb agent hive peeking out of a stitched denim pocket"
+  },
+  "Ray-lea/Argus": {
+    "what": "기록과 센서까지 보여주는 Windows 작업 관리자",
+    "tags": [
+      "데스크톱 앱",
+      "시스템 도구"
+    ],
+    "why": "기본 작업 관리자보다 페이지 전환과 시작이 빠르다. CPU 온도·디스크 건강(SMART)·포트 연결과 30일치 사용 기록까지 한곳에서 본다.",
+    "parts": [
+      [
+        "화면",
+        "GPUI Kit (DirectX 11)"
+      ],
+      [
+        "핵심",
+        "Rust · windows-rs"
+      ],
+      [
+        "센서",
+        "PawnIO 커널 드라이버 (선택)"
+      ]
+    ],
+    "flow": [
+      "Windows 인터페이스 직접 호출",
+      "프로세스·하드웨어 수치 수집",
+      "최대 30일 기록을 로컬 저장",
+      "그래프·목록을 실시간 표시"
+    ],
+    "good": "기본 작업 관리자가 답답하거나 점유 원인을 찾을 때",
+    "bad": "Windows 전용이며 AGPL-3.0이고, CPU 온도엔 별도 드라이버가 필요하다",
+    "color": "#1a2c6b",
+    "idea": "Task manager window packed with watchful Argus eyes above a live graph"
+  },
+  "morluto/rea": {
+    "what": "코딩 에이전트가 앱 내부를 들여다보게 하는 도구",
+    "tags": [
+      "개발 도구",
+      "CLI",
+      "AI"
+    ],
+    "why": "앱이나 게임, 웹사이트의 내부 동작을 함수·통신 근거와 함께 파악하고 내 프로젝트에 다시 구현해 볼 수 있다.",
+    "parts": [
+      [
+        "핵심",
+        "TypeScript CLI와 MCP 서버"
+      ],
+      [
+        "분석 연결",
+        "Hopper·Ghidra·IDA 등 네이티브 도구 브리지"
+      ],
+      [
+        "에이전트 설정",
+        "npx rea-agents setup 및 에이전트 스킬"
+      ]
+    ],
+    "flow": [
+      "대상 앱과 궁금한 점 지정",
+      "에이전트가 분석 도구 선택",
+      "함수·통신·모듈 단서 수집",
+      "관찰 근거와 한계 정리",
+      "증거 기반 설명·재구현"
+    ],
+    "good": "마음에 드는 앱 기능의 원리를 직접 알고 싶을 때",
+    "bad": "네이티브 바이너리 분석엔 Hopper나 Ghidra 같은 외부 도구가 따로 필요하다",
+    "color": "#e84a80",
+    "idea": "Magnifying glass X-raying a dark app box to reveal code nodes"
+  },
+  "pingdotgg/t3code": {
+    "what": "컴퓨터와 폰에서 코딩 에이전트를 함께 제어하는 앱",
+    "tags": [
+      "에이전트",
+      "개발 도구",
+      "데스크톱 앱"
+    ],
+    "why": "이미 구독 중인 Claude Code·Codex 등을 한 화면에 묶어 준다. 책상에서 시작한 작업을 폰에서 승인하고 스레드 중간에 모델을 바꿀 수 있다.",
+    "parts": [
+      [
+        "서버",
+        "로컬 PC에서 도는 T3 서버와 에이전트 연결 (TypeScript)"
+      ],
+      [
+        "클라이언트",
+        "데스크톱·웹·iOS·Android 앱 (TypeScript, Swift, Kotlin)"
+      ],
+      [
+        "연결",
+        "사내망·Tailscale·T3 Connect 원격 릴레이"
+      ]
+    ],
+    "flow": [
+      "PC에 에이전트 로그인",
+      "T3 서버 실행",
+      "스레드 열고 작업 지시",
+      "폰·웹에서 다음 단계 승인",
+      "diff 보고 커밋·PR 생성"
+    ],
+    "good": "여러 코딩 에이전트를 오가며 원격으로 확인·승인할 때",
+    "bad": "직접 설치·로그인한 에이전트가 필요하며, 포크할 때는 이름과 로고를 바꿔야 한다",
+    "color": "#4c8a14",
+    "idea": "Smartphone acting as a puppet crossbar dangling three coding-agent bots"
+  },
+  "BaaRai/ARTEX": {
+    "what": "증거 기록까지 남기는 AI 자동 모의해킹 도구",
+    "tags": [
+      "에이전트",
+      "셀프호스팅",
+      "보안"
+    ],
+    "why": "단순 스캐너 래퍼가 아니라 목표를 쪼개 실제 도구를 돌리고, 모든 발견을 캡처한 HTTP 통신 기록으로 증명한다. 승인·범위·예산 제한을 두고 내 서버에서 원하는 LLM으로 돌릴 수 있다.",
+    "parts": [
+      [
+        "화면",
+        "Next.js UI (Go 바이너리 내장)"
+      ],
+      [
+        "핵심",
+        "Go 멀티 에이전트·MITM 프록시"
+      ],
+      [
+        "저장·실행",
+        "PostgreSQL·Docker 워커·LLM 연동"
+      ]
+    ],
+    "flow": [
+      "목표를 세부 작업으로 분해",
+      "승인·범위·예산 규칙 검사",
+      "워커가 실제 도구 실행",
+      "프록시로 HTTP 통신 기록",
+      "자산·탐색 두 그래프 갱신",
+      "통신 증거 묶어 결과 저장"
+    ],
+    "good": "근거가 남는 자동 모의해킹을 내 서버에 직접 돌릴 때",
+    "bad": "Docker 설치 시 build-only 워커·프록시 이미지를 따로 빌드해야 하고 AGPL-3.0이다",
+    "color": "#701630",
+    "idea": "Popped-open gold padlock feeding a zigzag proof receipt with a checkmark"
+  },
+  "Koimsurai/Arke": {
+    "what": "멈추지 않고 빠르게 도는 Windows 파일 탐색기",
+    "tags": [
+      "데스크톱 앱"
+    ],
+    "why": "파일 2만 개 복사·삭제와 드라이브 전체 검색이 기본 탐색기보다 훨씬 빠르다. 무거운 작업을 UI 밖에서 돌려 폴더가 커도 화면이 멈추지 않는다.",
+    "parts": [
+      [
+        "화면",
+        "Rust와 GPUI GPU 렌더링"
+      ],
+      [
+        "핵심",
+        "백그라운드 파일 작업·플랫폼 계층"
+      ],
+      [
+        "검색",
+        "로컬 드라이브 파일 이름 인덱스 (indexd)"
+      ]
+    ],
+    "flow": [
+      "드라이브 파일 이름 미리 색인",
+      "검색·복사를 UI 밖에서 실행",
+      "외부 확장은 별도 프로세스 격리",
+      "GPU로 화면에 바로 렌더링"
+    ],
+    "good": "수만 개 파일이 든 폴더를 자주 다룰 때",
+    "bad": "가짜 사이트가 악성코드를 뿌려 공식 GitHub·Scoop에서만 받아야 한다.",
+    "color": "#42e6a4",
+    "idea": "Golden file folder with rocket fins blasting off on twin flames"
   }
 }

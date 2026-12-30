@@ -1,10 +1,5 @@
 import type { DatabaseSync } from 'node:sqlite';
-import { DAY } from './db.ts';
-
-/** How many repos get a picture and a summary. */
-export const TOP = 10;
-/** How many repos the page lists in all. */
-export const SHOWN = 110;
+import { WINDOW } from './db.ts';
 
 export interface Ranked {
   name: string;
@@ -58,7 +53,7 @@ function rookiesAt(db: DatabaseSync, at: number): Row[] {
        FROM snapshots s JOIN repos r ON r.id = s.repo_id
        WHERE s.at = ? AND r.created_at > ? ORDER BY s.stars DESC, r.id`,
     )
-    .all(at, at - 30 * DAY) as unknown as Row[];
+    .all(at, at - WINDOW) as unknown as Row[];
 }
 
 function withMoves(db: DatabaseSync, rowsAt: (at: number) => Row[]): Ranked[] {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DAY, openDb } from './db.ts';
+import { save } from './collect.ts';
+import { DAY, openDb, WINDOW } from './db.ts';
 import { rankByGain, rankRookies } from './rank.ts';
 
 const NOW = 1_000 * DAY;
@@ -67,6 +68,18 @@ test('ignores repos missing from the latest round', () => {
 test('rookies are repos under 30 days old, by total stars', () => {
   const db = seed({ old: [31, { 0: 99_999 }], x: [29, { 0: 10 }], y: [1, { 0: 20 }] });
   assert.deepEqual(rankRookies(db).map((r) => r.name), ['y', 'x']);
+});
+
+test('ranks by the public star count until our own history covers the window', () => {
+  const db = openDb(':memory:');
+  const repo = (id: string, age: number, stargazerCount: number) => ({
+    id, nameWithOwner: id, description: null, createdAt: new Date(NOW - age * DAY).toISOString(), stargazerCount, forkCount: 0, primaryLanguage: null,
+  });
+  // `tracked` was seen 30 days ago with 40 stars, so the public count of 90 is ignored. `purged` lost its fake stars since.
+  save(db, NOW - WINDOW, [], [repo('tracked', 60, 40)], []);
+  const surging = [[repo('old', 900, 5_000), 700], [repo('fresh', 5, 300), 280], [repo('tracked', 90, 100), 90], [repo('purged', 90, 20), 8_000]] as const;
+  save(db, NOW, surging.map(([r, gain]) => ({ repo: r, gain })), [], []);
+  assert.deepEqual(rankByGain(db, WINDOW).map((r) => [r.name, r.gain]), [['old', 700], ['fresh', 300], ['tracked', 60], ['purged', 20]]);
 });
 
 test('an empty database ranks nothing', () => {

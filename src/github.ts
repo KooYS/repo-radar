@@ -1,5 +1,3 @@
-import { DAY } from './db.ts';
-
 export interface Repo {
   id: string;
   nameWithOwner: string;
@@ -50,37 +48,49 @@ async function search(q: string, pages: number): Promise<Repo[]> {
   return found;
 }
 
-/** Older repos that are surging. GitHub has no API for this, so read the trending pages. */
-async function trending(): Promise<Repo[]> {
-  const names = new Set<string>();
-  for (const since of ['daily', 'weekly', 'monthly']) {
-    const res = await fetch(`https://github.com/trending?since=${since}`, { signal: AbortSignal.timeout(30_000) });
-    if (!res.ok) throw new Error(`trending ${since} HTTP ${res.status}`);
-    for (const m of (await res.text()).matchAll(/href="\/([\w.-]+\/[\w.-]+)\/stargazers"/g)) names.add(m[1]!);
-  }
-  if (names.size === 0) throw new Error('trending page had no repos, its markup probably changed');
-  // Names match [\w.-]+/[\w.-]+ only, so they are safe to inline.
-  const fields = [...names].map((full, i) => {
-    const [owner, name] = full.split('/');
-    return `r${i}: repository(owner: "${owner}", name: "${name}") { ${FIELDS} }`;
-  });
-  const data = await graphql<Record<string, Repo | null>>(`{ ${fields.join('\n')} }`);
-  return Object.values(data).filter((r) => r !== null);
+/** Stars given since `since`, per repo name, for the 300 repos that got the most. Read from ClickHouse's public copy of GitHub's event stream. */
+async function starredSince(since: number): Promise<[string, number][]> {
+  // A stalled feed would count too few stars, so it returns nothing when its newest event is over a day old.
+  const sql = `SELECT repo_name, uniq(actor_login) AS gain FROM github_events
+    WHERE event_type = 'WatchEvent' AND created_at > fromUnixTimestamp(${Math.floor(since / 1000)})
+      AND (SELECT max(created_at) FROM github_events WHERE created_at > now() - INTERVAL 2 DAY) > now() - INTERVAL 1 DAY
+    GROUP BY repo_name ORDER BY gain DESC LIMIT 300 FORMAT TSV`;
+  const res = await fetch('https://play.clickhouse.com/?user=play', { method: 'POST', body: sql, signal: AbortSignal.timeout(90_000) });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`ClickHouse HTTP ${res.status}: ${text.slice(0, 200)}`);
+  // Names go into a query below, so anything that is not a plain owner/name is dropped.
+  const rows = [...text.matchAll(/^([\w.-]+\/[\w.-]+)\t(\d+)$/gm)].map((m): [string, number] => [m[1]!, Number(m[2])]);
+  if (rows.length === 0) throw new Error('ClickHouse has no recent events');
+  return rows;
 }
 
-/** Repos worth watching right now. A broken trending page only costs us the older repos. */
-export async function findCandidates(now: number): Promise<Repo[]> {
-  const day = (daysAgo: number) => new Date(now - daysAgo * DAY).toISOString().slice(0, 10);
-  const [rookies, young, surging] = await Promise.all([
-    search(`created:>${day(30)}`, 3),
-    search(`created:${day(365)}..${day(30)}`, 1),
-    trending().catch((e: unknown) => {
-      console.warn('trending skipped:', e instanceof Error ? e.message : e);
-      return [];
-    }),
-  ]);
-  return [...new Map([...rookies, ...young, ...surging].map((r) => [r.id, r])).values()];
+export interface Surging {
+  repo: Repo;
+  /** Stars received in the window. */
+  gain: number;
 }
+
+/** The repos that got the most stars since `since`. Deleted ones are dropped, renamed ones are added up. */
+export async function findSurging(since: number): Promise<Surging[]> {
+  const rows = await starredSince(since);
+  const found = new Map<string, Surging>();
+  for (let i = 0; i < rows.length; i += PAGE) {
+    const batch = rows.slice(i, i + PAGE);
+    const fields = batch.map(([full], n) => {
+      const [owner, name] = full.split('/');
+      return `r${n}: repository(owner: "${owner}", name: "${name}") { ${FIELDS} }`;
+    });
+    const data = await graphql<Record<string, Repo | null>>(`{ ${fields.join('\n')} }`);
+    batch.forEach(([, gain], n) => {
+      const repo = data[`r${n}`];
+      if (repo) found.set(repo.id, { repo, gain: gain + (found.get(repo.id)?.gain ?? 0) });
+    });
+  }
+  return [...found.values()];
+}
+
+/** The most-starred repos created since `since`. */
+export const findRookies = (since: number) => search(`created:>${new Date(since).toISOString().slice(0, 10)}`, 3);
 
 /** Current state of already known repos. Deleted ones are dropped. */
 export async function fetchByIds(ids: string[]): Promise<Repo[]> {

@@ -2,6 +2,8 @@ import { mkdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 
 export const DAY = 24 * 60 * 60_000;
+/** Both rankings on the page look back this far. */
+export const WINDOW = 30 * DAY;
 
 // All timestamps are epoch milliseconds.
 const SCHEMA = `

@@ -3,7 +3,7 @@ import { artPath, cardProblem, type Card, type Note } from './card.ts';
 import { openDb } from './db.ts';
 import { askGemini } from './gemini.ts';
 import { describe } from './github.ts';
-import { rankRookies, TOP } from './rank.ts';
+import { listed, readLines, TOP } from './lines.ts';
 
 /** Makes one card, telling the model what was wrong up to twice. */
 export async function makeCard(facts: string, inUse: Note[], ask: (input: string) => Promise<Card>): Promise<Card> {
@@ -23,7 +23,8 @@ export async function makeCard(facts: string, inUse: Note[], ask: (input: string
 async function main() {
   const rules = readFileSync('prompts/card.md', 'utf8');
   const notes = JSON.parse(readFileSync('notes.json', 'utf8')) as Record<string, Note>;
-  const names = rankRookies(openDb()).slice(0, TOP).map((r) => r.name);
+  const tracks = Object.values(listed(openDb(), readLines()));
+  const names = [...new Set(tracks.flatMap((rows) => rows.slice(0, TOP).map((r) => r.name)))];
   // One at a time, so each card knows the colors and ideas of the one before it.
   for (const name of names.filter((n) => !notes[n])) {
     try {

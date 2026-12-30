@@ -1,0 +1,7 @@
+node_modules/
+site/
+stories/
+.claude/
+.env
+data/*.db-*
+.DS_Store

@@ -1,0 +1,20 @@
+{
+  "name": "repo-radar",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "collect": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} node --experimental-strip-types --no-warnings src/collect.ts",
+    "rank": "node --experimental-strip-types --no-warnings src/show.ts",
+    "test": "node --experimental-strip-types --no-warnings --test src/*.test.ts",
+    "typecheck": "tsc",
+    "build": "node --experimental-strip-types --no-warnings src/build.ts",
+    "cards": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} node --env-file-if-exists=.env --experimental-strip-types --no-warnings src/cards.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

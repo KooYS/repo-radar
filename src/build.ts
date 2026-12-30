@@ -14,7 +14,7 @@ const tracks = listed(db, lines);
 const { at } = db.prepare('SELECT max(at) AS at FROM snapshots').get() as { at: number };
 
 const dayOf = (t: number, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('ko-KR', { ...options, timeZone: 'Asia/Seoul' }).format(t);
-const date = dayOf(at, { dateStyle: 'long' }) + (tracks.since === null ? '' : `, ${dayOf(tracks.since, { month: 'long', day: 'numeric' })}과 비교`);
+const date = dayOf(at, { dateStyle: 'long' });
 
 function brief(n: Note) {
   const flow = n.flow ? `<h3>동작 흐름</h3><ol class="flow">${n.flow.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
@@ -33,15 +33,20 @@ function inkOn(hex: string) {
 }
 
 const topicOf = (r: { name: string }) => lines[r.name]?.topic ?? '';
-const count = (n: number) => n.toLocaleString('en-US');
+const comma = (n: number) => n.toLocaleString('en-US');
 
-/** What changed since the round before. Small moves show only next to a rank number (`all`). */
-function moveOf({ move }: Listed, all: boolean) {
-  if (move === 'new') return '<span class="move">NEW</span>';
-  if (!move || (!all && Math.abs(move) < 5)) return '';
-  return `<span class="move" aria-label="${Math.abs(move)}계단 ${move > 0 ? '상승' : '하락'}">${move > 0 ? '▲' : '▼'}${Math.abs(move)}</span>`;
+type Change = 'new' | 'up' | 'down' | 'same';
+const changeOf = ({ move }: Listed): Change => (move === 'new' ? 'new' : !move ? 'same' : move > 0 ? 'up' : 'down');
+
+/** What changed since the round before, as a colored badge. */
+function badge(r: Listed) {
+  const change = changeOf(r);
+  if (change === 'same') return '';
+  if (change === 'new') return '<span class="move new">NEW</span>';
+  const n = Math.abs(r.move as number);
+  return `<span class="move ${change}" role="img" aria-label="${n}계단 ${change === 'up' ? '상승' : '하락'}">${change === 'up' ? '▲' : '▼'} ${n}</span>`;
 }
-const attrs = (r: Listed) => `data-topic="${topicOf(r)}"${r.move === 'new' ? ' data-fresh' : ''}`;
+const attrs = (r: Listed) => `data-topic="${topicOf(r)}" data-move="${changeOf(r)}"`;
 
 /** One ranking: topic filter, picture cards, then the plain list. `starsOf` is the number it ranks by. */
 function track(id: string, { rows, dropped }: Track, starsOf: (r: Listed) => string) {
@@ -56,26 +61,32 @@ function track(id: string, { rows, dropped }: Track, starsOf: (r: Listed) => str
     const style = `style="--c:${color};--on:${inkOn(color)};--i:${i}"`;
     const stars = starsOf(r);
     return `<li ${style} ${attrs(r)}><button class="tile" type="button" aria-haspopup="dialog" data-i="${i}">
-<span class="top"><span class="rank">${r.rank}${moveOf(r, true)}</span><span>${stars}</span></span><strong>${esc(name)}</strong><span class="what">${what}</span><span class="art">${art}</span></button>
-<dialog aria-label="${esc(name)} 요약"><div class="cover"><div><span class="top"><span class="rank">${r.rank}</span><span>${stars}${r.gain === r.stars ? '' : ` <small>전체 ${count(r.stars)}</small>`}</span></span><h2>${esc(name)}</h2><p>${what}</p><small>${tags}</small></div><span class="art">${art}</span></div>
+<span class="top"><span class="rank">${r.rank}</span>${badge(r)}<span>${stars}</span></span><strong>${esc(name)}</strong><span class="what">${what}</span><span class="art">${art}</span></button>
+<dialog aria-label="${esc(name)} 요약"><div class="cover"><div><span class="top"><span class="rank">${r.rank}</span><span>${stars}${r.gain === r.stars ? '' : ` <small>전체 ${comma(r.stars)}</small>`}</span></span><h2>${esc(name)}</h2><p>${what}</p><small>${tags}</small></div><span class="art">${art}</span></div>
 <div class="brief">${n ? brief(n) : ''}</div>
 <div class="bar"><button type="button" data-go="-1">이전</button><button type="button" data-go="1">다음</button><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener">GitHub</a><button type="button" data-go="0" class="close">닫기</button></div></dialog></li>`;
   });
 
-  const more = rows.slice(TOP).map((r) => `<li ${attrs(r)}><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener"><strong>${esc(r.name.split('/')[1]!)}${moveOf(r, false)}</strong><span class="stars">${starsOf(r)}</span><span class="line">${esc(lines[r.name]?.what ?? r.description ?? '')}</span></a></li>`);
+  const more = rows.slice(TOP).map((r) => `<li ${attrs(r)}><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener"><strong>${esc(r.name.split('/')[1]!)}</strong><span class="stars">${starsOf(r)}</span><span class="line">${esc(lines[r.name]?.what ?? r.description ?? '')}</span>${badge(r)}</a></li>`);
 
   const chips = ['', ...TOPICS].flatMap((t) => {
     const size = rows.filter((r) => !t || topicOf(r) === t).length;
     return size ? `<label><input type="radio" name="topic-${id}" autocomplete="off" value="${t}"${t ? '' : ' checked'}>${t || '전체'}<small>${size}</small></label>` : [];
   });
 
-  const fresh = rows.filter((r) => r.move === 'new').length;
-  if (fresh) chips.splice(1, 0, `<label><input type="radio" name="topic-${id}" autocomplete="off" value="fresh">NEW<small>${fresh}</small></label>`);
+  // Values with a ~ pick by change, the others by topic.
+  const count = (c: Change) => rows.filter((r) => changeOf(r) === c).length;
+  const changes = ([['new', 'NEW', count('new')], ['up', '▲ 상승', count('up')], ['down', '▼ 하락', count('down')], ['gone', '빠짐', dropped.length]] as const)
+    .filter(([, , n]) => n)
+    .map(([c, label, n]) => `<label class="${c}"><input type="radio" name="topic-${id}" autocomplete="off" value="~${c}"><b>${label}</b><small>${n}</small></label>`);
+  const changeBar = changes.length
+    ? `<fieldset class="changes"><legend>${dayOf(tracks.since!, { month: 'long', day: 'numeric' })}과 달라진 점</legend>\n${changes.join('\n')}\n</fieldset>\n`
+    : '';
 
-  const gone = dropped.map((r) => `<li data-topic="${topicOf(r)}"><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener"><strong>${esc(r.name.split('/')[1]!)}</strong><span class="line">${r.why}</span></a></li>`);
+  const gone = dropped.map((r) => `<li data-topic="${topicOf(r)}" data-move="gone"><a href="https://github.com/${esc(r.name)}" target="_blank" rel="noopener"><strong>${esc(r.name.split('/')[1]!)}</strong><span class="stars">전날 ${r.was}위</span><span class="line">${r.why}</span></a></li>`);
 
   return `<div class="track" id="${id}">
-<fieldset class="topics" aria-label="주제">
+${changeBar}<fieldset class="topics" aria-label="주제">
 ${chips.join('\n')}
 </fieldset>
 <section><ol class="grid">
@@ -83,14 +94,14 @@ ${items.join('\n')}
 </ol></section>
 <section><h2 class="more">그 밖의 인기 레포</h2><ol class="rest">
 ${more.join('\n')}
-</ol></section>${gone.length ? `\n<section><h2 class="gone">순위에서 빠진 레포</h2><ol class="rest">\n${gone.join('\n')}\n</ol></section>` : ''}</div>`;
+</ol></section>${gone.length ? `\n<section><h2 class="gone">순위에서 빠진 레포</h2><ol class="rest out">\n${gone.join('\n')}\n</ol></section>` : ''}</div>`;
 }
 
 mkdirSync('site', { recursive: true });
 const parts: Record<string, string> = {
   date,
-  gain: track('gain', tracks.gain, (r) => `★ +${count(r.gain)}`),
-  new: track('new', tracks.new, (r) => `★ ${count(r.stars)}`),
+  gain: track('gain', tracks.gain, (r) => `★ +${comma(r.gain)}`),
+  new: track('new', tracks.new, (r) => `★ ${comma(r.stars)}`),
 };
 writeFileSync('site/index.html', readFileSync('src/page.html', 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key: string) => parts[key]!));
 const missing = new Set([tracks.gain, tracks.new].flatMap((t) => t.rows.slice(0, TOP)).filter((r) => !notes[r.name]).map((r) => r.name));

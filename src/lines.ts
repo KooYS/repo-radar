@@ -40,7 +40,7 @@ export interface Listed extends Ranked {
 export interface Track {
   rows: Listed[];
   /** Listed in the round before, but not any more. */
-  dropped: { name: string; why: string }[];
+  dropped: { name: string; was: number; why: string }[];
 }
 
 /** What the page shows of each ranking, numbered after the hidden repos are taken out, and what changed since the round before. */
@@ -64,7 +64,7 @@ export function listed(db: DatabaseSync, lines: Record<string, Line>): { since: 
     const ranked = new Set(today[key].map((r) => r.id));
     const why = (r: Ranked) =>
       !alive.get(at, r.id) ? '삭제되거나 비공개로 바뀜' : key === 'new' && !ranked.has(r.id) ? '생긴 지 30일이 지남' : `${SHOWN}위 밖으로 밀림`;
-    return { rows, dropped: (was ?? []).filter((r) => !now.has(r.id)).map((r) => ({ name: r.name, why: why(r) })) };
+    return { rows, dropped: (was ?? []).filter((r) => !now.has(r.id)).map((r) => ({ name: r.name, was: place.get(r.id)!, why: why(r) })) };
   };
   return { since, gain: track('gain'), new: track('new') };
 }

@@ -38,7 +38,7 @@ test('marks what is new, what moved and what dropped out since the round before'
   const { since, new: rookies } = listed(db, lines);
   assert.equal(since, now - DAY);
   assert.deepEqual(rookies.rows.map((r) => [r.name, r.rank, r.move]), [['up', 1, 3], ['down', 2, -1], ['fresh', 3, 'new']]);
-  assert.deepEqual(rookies.dropped, [{ name: 'aged', why: '생긴 지 30일이 지남' }, { name: 'deleted', why: '삭제되거나 비공개로 바뀜' }]);
+  assert.deepEqual(rookies.dropped, [{ name: 'aged', was: 2, why: '생긴 지 30일이 지남' }, { name: 'deleted', was: 3, why: '삭제되거나 비공개로 바뀜' }]);
 });
 
 test('compares with nothing on the first day', () => {

@@ -14,8 +14,15 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:1180px;margin:auto;padding:clamp(24px,4vw,48px) clamp(12px,3vw,32px) 48px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:20px}
-h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05;letter-spacing:-.04em;margin:0}header p,footer{color:var(--dim);margin:0}footer{font-size:14px;margin-top:20px}
+header{--title:clamp(36px,6vw,60px);display:flex;flex-wrap:wrap;align-items:end;gap:10px calc(var(--title)*.25);margin-bottom:20px}
+h1{font-size:var(--title);font-weight:900;line-height:1.05;letter-spacing:-.04em;margin:0}header p,footer{color:var(--dim);margin:0}header .date{margin-left:auto}footer{font-size:14px;margin-top:20px}
+/* The cat measures the top repos of the open ranking, like a power level. The script fills .scan. */
+/* The title's letters are .96em tall and end .135em above its box. The cat and the reading share both lines. */
+.cat,header .scan{height:calc(var(--title)*.96);margin-bottom:calc(var(--title)*.135)}.cat{flex:none;overflow:visible}.tail2,.lid,.beam{opacity:0}
+header .scan{display:flex;flex-direction:column;justify-content:space-between;align-items:start;width:calc(var(--title)*3.4);color:light-dark(#087f45,#5fd99a);font:600 max(12px,calc(var(--title)*.32))/1 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.scan>*{max-width:100%;text-box:trim-both cap alphabetic}.scan span{overflow:clip;overflow-clip-margin:4px;text-overflow:ellipsis}.scan b{transform-origin:0 100%;font-size:calc(var(--title)*.5);font-weight:800;letter-spacing:-.04em;word-spacing:-.3em}
+/* On a phone the title has its own line, and the cat, the reading and the date share the next. */
+@media(max-width:600px){h1{width:100%;font-size:36px}header{--title:clamp(40px,12.5vw,48px)}.cat,header .scan{margin:0}header .scan{width:calc(var(--title)*2.7)}header .date{font-size:14px;line-height:1}}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(264px,auto);gap:10px}
 /* 2x2 + three wide + six single = 16 cells, so ten repos fill the grid at 4 and at 2 columns.
    Only visible cards count, so a filtered grid starts with a big one too. */
@@ -42,13 +49,13 @@ li:nth-child(n+5 of :not([hidden])) .tile .art{position:static;flex:none;width:1
 .tile:hover .art{transform:translateY(-8px) rotate(-2deg)}
 .tile:focus-visible,.bar :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .tabs{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tabs label{position:relative;display:flex;flex-direction:column;padding:12.6px 18px 11.4px;border-radius:12px;background:var(--soft);line-height:1.4;cursor:pointer}.tabs b{font-size:20px;font-weight:900;letter-spacing:-.02em}.tabs span{font-size:14px;color:var(--dim)}
+.tabs label{position:relative;display:flex;flex-direction:column;padding:10.6px 16px 9.4px;border-radius:12px;background:var(--soft);line-height:1.4;cursor:pointer}.tabs b{font-size:17px;font-weight:900;letter-spacing:-.02em}.tabs span{font-size:13px;color:var(--dim)}
 .tabs input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.tabs label:has(:checked){background:var(--ink);color:var(--bg)}.tabs :checked~span{color:inherit}.tabs label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 main:has([value=gain]:checked) #new,main:has([value=new]:checked) #gain{display:none}
-.changes{border:0;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.changes legend{float:left;padding:0;margin-right:6px;font-size:15px;color:var(--dim)}
-.topics b{font-weight:inherit}.changes b{color:var(--tone);font-weight:900}.changes label{box-shadow:inset 0 0 0 1.5px var(--tone);background:none!important}.changes label:has(:checked){background:var(--ink)!important;box-shadow:none}.changes :checked~b{color:inherit}
+.changes{border:0;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.changes legend{float:left;padding:0;margin-right:4px;font-size:13px;color:var(--dim)}
+.topics b{font-weight:inherit}.changes b{color:var(--tone);font-weight:900}.changes label::before{scale:.85}.changes label{box-shadow:inset 0 0 0 1.5px var(--tone);background:none!important}.changes label:has(:checked){background:var(--ink)!important;box-shadow:none}.changes :checked~b{color:inherit}
 .topics{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-:is(.topics,.changes) label{position:relative;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--soft);font-weight:700;font-size:15px;cursor:pointer}:is(.topics,.changes) small{font-size:13px;color:var(--dim)}
+:is(.topics,.changes) label{position:relative;display:flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:17px;background:var(--soft);font-weight:700;font-size:13px;cursor:pointer}:is(.topics,.changes) small{font-size:12px;color:var(--dim)}
 :is(.topics,.changes) input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}:is(.topics,.changes) label:has(:checked){background:var(--ink);color:var(--bg)}:is(.topics,.changes) :checked~small{color:inherit}:is(.topics,.changes) label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 section:not(:has(>ol>li:not([hidden]))){display:none}section:not(:has(>ol>li:not([hidden])))+section .more{display:none}
 h2.more,h2.gone{color:var(--ink);font-size:24px;font-weight:900;letter-spacing:-.02em;margin:36px 0 12px}
@@ -76,6 +83,10 @@ dl{margin:0 0 18px}dl div{display:flex;gap:12px;padding:5px 0;border-top:1px sol
 @media(prefers-reduced-motion:reduce){.art{transition:none}.tile:hover .art{transform:none}}
 /* Only a swinging picture in first place moves on its own. The rest play on hover, on focus, or in the open dialog. */
 @media(prefers-reduced-motion:no-preference){
+.tail1{animation:off 1.2s step-end infinite}.tail2{animation:on 1.2s step-end infinite}
+.lid{animation:blink 4.3s step-end infinite}.pupil{animation:look 7s step-end infinite}.lamp{animation:wave .8s step-end infinite}
+.measuring :is(.pupil,.lid){animation:none}.measuring .pupil{transform:translateY(-1px)}.measuring .beam{opacity:.85;animation:beam .32s steps(4) infinite}
+.measured .scan b{animation:hit .45s cubic-bezier(.3,1.6,.6,1)}.measured .aim{animation:wave .15s step-end 3}
 .art *{transform-box:fill-box;transform-origin:center}
 .tile{animation:rise .5s cubic-bezier(.2,.8,.3,1) calc(var(--i)*45ms) backwards}
 .art .sway{transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate paused}
@@ -94,6 +105,12 @@ li:nth-child(1 of :not([hidden])) .sway{animation-play-state:running}
 dialog[open]{animation:open .28s cubic-bezier(.2,.8,.3,1)}dialog[open]::backdrop{animation:fade .28s}
 dialog[data-from]{--x:36px}dialog[data-from="-1"]{--x:-36px}dialog[data-from][open]{animation-name:slide}dialog[data-from]::backdrop{animation:none}
 }
+@keyframes off{50%{opacity:0}}
+@keyframes on{50%{opacity:1}}
+@keyframes blink{94%{opacity:1}97%{opacity:0}}
+@keyframes look{30%{transform:translateX(-1px)}45%{transform:none}70%{transform:translateY(-1px)}85%{transform:none}}
+@keyframes beam{to{transform:translateY(4px)}}
+@keyframes hit{from{transform:scale(1.25)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes lift{50%{transform:translateY(-22px)}}
@@ -108,11 +125,11 @@ dialog[data-from]{--x:36px}dialog[data-from="-1"]{--x:-36px}dialog[data-from][op
 @keyframes slide{from{opacity:0;transform:translateX(var(--x))}}
 @keyframes fade{from{opacity:0}}
 /* On a phone the buttons would push the first card off the screen, so topics become one row to swipe. */
-@media (max-width:600px){.changes legend{flex-basis:100%;padding-block:4px}.changes{gap:6px}.changes label{padding-inline:9px;gap:5px}.topics{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}.topics label{flex:none}.topics label:has(:focus-visible){outline-offset:-3px}}
+@media (max-width:600px){.changes legend{flex-basis:100%;padding-block:4px}.changes{gap:6px}.changes label{padding-inline:10px}.topics{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}.topics label{flex:none}.topics label:has(:focus-visible){outline-offset:-3px}}
 </style>
 </head>
 <body><main>
-<header><h1>요즘 뜨는 레포</h1><p>{{date}}</p></header>
+<header><h1>요즘 뜨는 레포</h1>{{cat}}<p class="scan" aria-hidden="true"><span></span><b></b></p><p class="date">{{date}}</p></header>
 <fieldset class="tabs" aria-label="순위">
 <label><input type="radio" name="track" value="gain" checked><b>30일 급상승</b><span>30일 동안 스타가 가장 많이 늘어난 레포</span></label>
 <label><input type="radio" name="track" value="new"><b>30일 신규</b><span>30일 안에 새로 생긴 레포, 스타순</span></label>
@@ -131,5 +148,25 @@ all.forEach((d,i)=>{
   d.onclick=e=>{if(e.target===d)go(0);const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
   d.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
 });
-}</script>
+}
+const header=document.querySelector('header'),[label,power]=document.querySelector('.scan').children,still=matchMedia('(prefers-reduced-motion:reduce)');
+let turn=0,timer;
+function measure(){
+  clearTimeout(timer);
+  const top=[...document.querySelectorAll(`#${document.querySelector('[name=track]:checked').value} .tile`)].slice(0,5),tile=top[turn++%top.length];
+  const text=tile.querySelector('.top>span:last-child').textContent,goal=+text.replace(/\D/g,''),mark=text.match(/^\D*/)[0];
+  const show=n=>power.textContent=mark+n.toLocaleString('en-US');
+  label.textContent=tile.querySelector('strong').textContent;
+  if(still.matches)return show(goal);
+  header.className='measuring';
+  let step=0;
+  (function tick(){
+    show(Math.round(goal*(step/24)**2));
+    if(step++<24)timer=setTimeout(tick,50);
+    else{header.className='measured';timer=setTimeout(measure,2600)}
+  })();
+}
+document.querySelector('.tabs').addEventListener('change',()=>{turn=0;measure()});
+measure();
+</script>
 </body></html>

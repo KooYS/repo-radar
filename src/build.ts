@@ -101,6 +101,7 @@ mkdirSync('site', { recursive: true });
 for (const icon of ['favicon.svg', 'icon.png']) copyFileSync(`src/${icon}`, `site/${icon}`);
 const parts: Record<string, string> = {
   date,
+  cat: readFileSync('src/cat.svg', 'utf8'),
   gain: track('gain', tracks.gain, (r) => `★ +${comma(r.gain)}`),
   new: track('new', tracks.new, (r) => `★ ${comma(r.stars)}`),
 };

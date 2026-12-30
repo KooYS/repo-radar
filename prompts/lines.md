@@ -8,7 +8,7 @@ Reply with one JSON object: `items`, one entry per repo, each with `n` (its numb
   - `AI 에이전트`: agents, computer use, agent skills, MCP servers and memory whose main point is the agent itself
   - `AI 모델`: models, training, inference, model APIs, chatbots, prompts that unlock models
   - `영상·디자인`: 3D, video, images, music, animation, UI design, including tools for these that an agent drives
-  - `개발 도구`: languages, compilers, terminals, testing, browsers for automation, reverse engineering, licenses
+  - `개발 도구`: web frameworks, databases, servers, deployment, languages, compilers, terminals, testing, browsers for automation, reverse engineering, licenses
   - `OS·기기`: running or changing an operating system, emulators, drivers, remote desktop, hardware, networking
   - `앱·생활`: apps for everyday or office use
   - `게임`: games and tools for making them

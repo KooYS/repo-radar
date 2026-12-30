@@ -1,0 +1,291 @@
+{
+  "walidboulanouar/freefall": {
+    "what": "말하면 화면을 보고 대신 클릭하고 타이핑하는 에이전트",
+    "tags": [
+      "에이전트",
+      "데스크톱 앱"
+    ],
+    "why": "OpenAI가 유료로 낸 Skydive를 바로 다음 날 무료 오픈소스로 내놨다.",
+    "parts": [
+      [
+        "프론트",
+        "맥은 Swift, Windows·Linux는 Rust"
+      ],
+      [
+        "백엔드",
+        "내 컴퓨터에서 도는 Python"
+      ],
+      [
+        "연결",
+        "MCP로 Claude Code, Cursor에 붙음"
+      ]
+    ],
+    "flow": [
+      "말하기",
+      "화면 보기",
+      "모델이 명령 작성",
+      "위험한지 검사",
+      "클릭·입력",
+      "끝났는지 확인"
+    ],
+    "good": "API가 없는 앱을 자동화할 때",
+    "bad": "기본 설정은 화면 전체를 모델에 보낸다",
+    "color": "#1f6ad0",
+    "idea": "mouse cursor hanging from a parachute"
+  },
+  "wrong-nebula/sculta": {
+    "what": "AI가 글 몇 줄로 3D 모델을 만들게 해주는 엔진",
+    "tags": [
+      "개발 도구",
+      "AI",
+      "3D"
+    ],
+    "why": "Blender 없이 1.2MB짜리 엔진만으로 되고, 결과가 깨졌는지도 알아서 검사한다.",
+    "parts": [
+      [
+        "엔진",
+        "Rust"
+      ],
+      [
+        "웹",
+        "WebAssembly, npm 패키지"
+      ],
+      [
+        "연결",
+        "CLI, MCP 서버"
+      ]
+    ],
+    "flow": [
+      "AI가 짧은 스크립트 작성",
+      "3D 생성",
+      "구멍·깨진 면 검사",
+      "틀리면 되돌리고 이유 알림",
+      "이미지·CAD 파일"
+    ],
+    "good": "3D 프린팅 부품이나 웹용 3D를 AI로 만들 때",
+    "bad": "캐릭터처럼 손으로 빚는 모델링용은 아니다",
+    "color": "#ffc02e",
+    "idea": "machined metal flange being assembled"
+  },
+  "anthropics/rattle": {
+    "what": "코드가 맞다는 증명까지 붙이는 Rust 비슷한 언어",
+    "tags": [
+      "언어",
+      "연구"
+    ],
+    "why": "AI가 코드를 대부분 쓰는 시대에 그 코드를 어떻게 믿을지에 대한 Anthropic의 실험이다.",
+    "parts": [
+      [
+        "언어",
+        "컴파일러와 표준 라이브러리"
+      ],
+      [
+        "증명",
+        "증명 도구 AnTT"
+      ],
+      [
+        "대상",
+        "x86 Linux"
+      ]
+    ],
+    "flow": [
+      "코드와 지켜야 할 조건 작성",
+      "중간 코드로 변환",
+      "조건을 증명",
+      "실행 파일 생성"
+    ],
+    "good": "형식 검증이나 언어 설계를 공부할 때",
+    "bad": "연구 공개판이라 유지보수도 기여도 받지 않는다",
+    "color": "#0c5a5a",
+    "idea": "curly braces around a check mark"
+  },
+  "the-shop/mitnc": {
+    "what": "특정 AI 회사는 못 쓰게 막은 MIT 비슷한 라이선스",
+    "tags": [
+      "라이선스",
+      "코드 아님"
+    ],
+    "why": "공개 자료로 학습하고 연구는 제한하는 AI 회사에 대한 항의다. 첫 판 이름은 \"No Claude\"였다.",
+    "parts": [
+      [
+        "내용",
+        "라이선스 문서와 템플릿뿐, 실행할 코드는 없음"
+      ]
+    ],
+    "good": "AI 학습과 저작권 논쟁의 흐름을 볼 때",
+    "bad": "널리 쓰이는 표준 라이선스가 아니니 적용 전에 법률 검토가 필요하다",
+    "color": "#ece4d3",
+    "idea": "document stamped with a prohibition sign"
+  },
+  "anomalyco/blood": {
+    "what": "빠른 컴파일과 쉬운 테스트를 내세운 새 프로그래밍 언어",
+    "tags": [
+      "언어",
+      "백엔드·웹"
+    ],
+    "why": "가비지 컬렉터 없이 메모리를 지키면서 Rust의 수명 표기는 없앴다.",
+    "parts": [
+      [
+        "결과물",
+        "네이티브 실행 파일, WebAssembly"
+      ],
+      [
+        "기본 제공",
+        "UI, SQL, HTTP 라이브러리"
+      ],
+      [
+        "예제",
+        "grep, jq 같은 도구를 직접 구현"
+      ]
+    ],
+    "good": "새 언어를 장난감 프로젝트로 써볼 때",
+    "bad": "프리알파라 문법이 계속 바뀐다. 실서비스 금지",
+    "color": "#cc2038",
+    "idea": "glossy blood drop"
+  },
+  "tiann/iDroid": {
+    "what": "안드로이드폰에서 iOS를 앱처럼 실행",
+    "tags": [
+      "모바일 앱",
+      "시스템"
+    ],
+    "why": "루팅도 에뮬레이션도 없이 iOS가 폰 CPU에서 바로 돈다.",
+    "parts": [
+      [
+        "앱",
+        "일반 안드로이드 앱"
+      ],
+      [
+        "핵심",
+        "애플 커널을 흉내 내는 ikernel (C·C++)"
+      ],
+      [
+        "그래픽",
+        "Metal을 Vulkan으로 변환"
+      ]
+    ],
+    "flow": [
+      "앱 설치",
+      "애플 서버에서 iOS 받기",
+      "ikernel이 애플 커널 역할",
+      "iOS 실행"
+    ],
+    "good": "운영체제와 커널이 어떻게 맞물리는지 볼 때",
+    "bad": "빈 공간 50GB가 필요하고 App Store 앱은 안 된다",
+    "color": "#bdea5c",
+    "idea": "phone with Android antennas and an iOS icon grid"
+  },
+  "LewisOrton/tailremote": {
+    "what": "브라우저만 있으면 되는 0.5MB 원격 데스크톱",
+    "tags": [
+      "데스크톱 앱",
+      "셀프호스팅"
+    ],
+    "why": "가입도 중계 서버도 없이 내 기기끼리 최대 120fps로 연결된다.",
+    "parts": [
+      [
+        "프론트",
+        "브라우저 화면 (JavaScript)"
+      ],
+      [
+        "호스트",
+        "운영체제별 C·C++ 프로그램"
+      ],
+      [
+        "네트워크",
+        "Tailscale이나 사내망에서 직접 연결"
+      ]
+    ],
+    "flow": [
+      "화면 캡처",
+      "그래픽카드로 압축",
+      "WebRTC로 직접 전송",
+      "브라우저에서 재생"
+    ],
+    "good": "집 컴퓨터를 아이패드나 폰으로 쓸 때",
+    "bad": "게임패드는 아직 안 되고, AGPL이라 제품에 넣을 땐 조건 확인",
+    "color": "#6246ea",
+    "idea": "monitor and phone showing the same sunrise"
+  },
+  "jonathanmuller/NoModem": {
+    "what": "$5짜리 칩의 와이파이 부품으로 4G에 접속하는 라이브러리",
+    "tags": [
+      "임베디드",
+      "라이브러리"
+    ],
+    "why": "모뎀도 SIM 카드도 없이 소프트웨어만으로 진짜 기지국에 붙는다.",
+    "parts": [
+      [
+        "펌웨어",
+        "C, ESP-IDF 프로젝트에 추가"
+      ],
+      [
+        "하드웨어",
+        "ESP32-S3"
+      ]
+    ],
+    "flow": [
+      "와이파이 무선부를 4G용으로 사용",
+      "파일로 된 SIM으로 로그인",
+      "IP 받기",
+      "평소처럼 소켓 통신"
+    ],
+    "good": "와이파이 없는 곳에 둘 IoT 시제품을 만들 때",
+    "bad": "4G 접속도 아직 미완성이고, 통신사와 전파 규정을 확인해야 한다",
+    "color": "#0d7350",
+    "idea": "computer chip sending radio waves"
+  },
+  "fursonek/smooth": {
+    "what": "Windows 11의 작업 표시줄과 시작 메뉴를 통째로 바꾸는 앱",
+    "tags": [
+      "데스크톱 앱"
+    ],
+    "why": "음악, 타이머, 알림이 하나의 알약 모양 바에서 커지고 줄어든다. 보는 맛이 있다.",
+    "parts": [
+      [
+        "화면",
+        "Rust, Windows 자체 합성기로 그림"
+      ],
+      [
+        "백엔드",
+        "없음. 계정도 필요 없음"
+      ]
+    ],
+    "good": "데스크톱 UI 애니메이션을 참고할 때",
+    "bad": "0.7 초기 버전. smooth --try로 먼저 시험해보는 게 안전하다",
+    "color": "#ffbfd8",
+    "idea": "pill-shaped bar with a music waveform"
+  },
+  "HKUDS/Game-Anything": {
+    "what": "배우고 싶은 주제를 AI가 게임으로 만들어주는 도구",
+    "tags": [
+      "에이전트",
+      "교육"
+    ],
+    "why": "화성학, 금리, 알고리즘을 바로 해볼 수 있는 브라우저 게임 22개가 있다.",
+    "parts": [
+      [
+        "프론트",
+        "브라우저 게임"
+      ],
+      [
+        "제작 도구",
+        "에이전트가 골라 쓰는 도구 19개"
+      ],
+      [
+        "엔진 연결",
+        "Godot, Unity, Unreal"
+      ]
+    ],
+    "flow": [
+      "만들 게임 설명",
+      "에이전트가 도구 선택",
+      "물리·조작·저장 구성",
+      "게임 완성"
+    ],
+    "good": "수업 자료나 교육용 게임을 빠르게 만들 때",
+    "bad": "Unreal은 소스 수정까지만 검증됐다",
+    "color": "#ff8a33",
+    "idea": "game controller"
+  }
+}

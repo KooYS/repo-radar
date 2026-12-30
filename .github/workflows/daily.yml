@@ -34,6 +34,11 @@ jobs:
         run: npm ci && npm run typecheck && npm test
       - name: Collect stars
         run: npm run collect
+      - name: Describe new repos in one line
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        # A repo without a line shows its GitHub description, and the next run tries again.
+        run: npm run lines || echo "::warning::Some repos have no line yet. See the log of this step."
       - name: Make missing cards
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -45,7 +50,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/radar.db notes.json art
+          git add data/radar.db lines.json notes.json art
           git diff --cached --quiet || git commit -m "chore: update data for $(TZ=Asia/Seoul date +%F)"
           git push
       - uses: actions/upload-pages-artifact@v5

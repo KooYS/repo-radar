@@ -17,20 +17,21 @@ function seed(repos: Record<string, [number, Record<number, number>]>) {
   return db;
 }
 
-const brief = (rows: ReturnType<typeof rankByGain>) => rows.map((r) => [r.name, r.gain, r.move]);
+const brief = (rows: ReturnType<typeof rankByGain>) => rows.map((r) => [r.name, r.gain]);
 
 test('ranks by gain in the window, not by total stars', () => {
   const db = seed({ big: [900, { 1: 90_000, 0: 90_005 }], hot: [90, { 1: 100, 0: 180 }] });
-  assert.deepEqual(brief(rankByGain(db, DAY)), [['hot', 80, null], ['big', 5, null]]);
+  assert.deepEqual(brief(rankByGain(db, DAY)), [['hot', 80], ['big', 5]]);
 });
 
-test('reports places climbed and new entries against the previous round', () => {
+test('ranks an earlier round as it was', () => {
   const db = seed({
     a: [90, { 2: 0, 1: 50, 0: 60 }],
     b: [90, { 2: 0, 1: 20, 0: 60 }],
     c: [90, { 2: 7, 1: 7, 0: 12 }],
   });
-  assert.deepEqual(brief(rankByGain(db, DAY)), [['b', 40, 1], ['a', 10, -1], ['c', 5, 'new']]);
+  assert.deepEqual(brief(rankByGain(db, DAY)), [['b', 40], ['a', 10], ['c', 5]]);
+  assert.deepEqual(brief(rankByGain(db, DAY, NOW - DAY)), [['a', 50], ['b', 20]]);
 });
 
 test('leaves out repos without a usable baseline', () => {
@@ -40,18 +41,18 @@ test('leaves out repos without a usable baseline', () => {
     losingStars: [90, { 1: 100, 0: 90 }],
     ok: [90, { 1: 1, 0: 2 }],
   });
-  assert.deepEqual(brief(rankByGain(db, DAY)), [['ok', 1, null]]);
+  assert.deepEqual(brief(rankByGain(db, DAY)), [['ok', 1]]);
 });
 
 test('counts every star of a repo created inside the window', () => {
   const db = seed({ newborn: [0.5, { 0: 300 }], old: [90, { 1: 10, 0: 11 }] });
-  assert.deepEqual(brief(rankByGain(db, DAY)), [['newborn', 300, null], ['old', 1, null]]);
+  assert.deepEqual(brief(rankByGain(db, DAY)), [['newborn', 300], ['old', 1]]);
 });
 
 test('prefers a real baseline over assuming a new repo started from zero', () => {
   // Slots are dated midnight, so a repo created later that day can already have a snapshot in it.
   const db = seed({ sameDay: [0.5, { 1: 290, 0: 300 }] });
-  assert.deepEqual(brief(rankByGain(db, DAY)), [['sameDay', 10, null]]);
+  assert.deepEqual(brief(rankByGain(db, DAY)), [['sameDay', 10]]);
 });
 
 test('ranks nothing until history covers the window', () => {
@@ -61,7 +62,7 @@ test('ranks nothing until history covers the window', () => {
 
 test('ignores repos missing from the latest round', () => {
   const db = seed({ gone: [5, { 2: 0, 1: 900 }], here: [5, { 2: 0, 1: 1, 0: 2 }] });
-  assert.deepEqual(brief(rankByGain(db, DAY)), [['here', 1, 1]]);
+  assert.deepEqual(brief(rankByGain(db, DAY)), [['here', 1]]);
   assert.deepEqual(rankRookies(db).map((r) => r.name), ['here']);
 });
 

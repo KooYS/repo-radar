@@ -31,7 +31,7 @@ interface Reply {
 }
 
 /** One request to the free Gemini tier. Waits and retries when the per-minute limit or a server error hits. */
-export async function askJson<T>(rules: string, input: string, schema: object, pause = 30_000): Promise<T> {
+export async function askJson<T>(rules: string, input: string, schema: object, { pause = 30_000, model = process.env.GEMINI_MODEL ?? 'gemini-helium' } = {}): Promise<T> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
   for (let attempt = 1; ; attempt++) {
@@ -39,7 +39,7 @@ export async function askJson<T>(rules: string, input: string, schema: object, p
       method: 'POST',
       headers: { 'x-goog-api-key': key, 'content-type': 'application/json', 'api-revision': '2026-05-20' },
       body: JSON.stringify({
-        model: process.env.GEMINI_MODEL ?? 'gemini-helium',
+        model,
         system_instruction: rules,
         input,
         store: false,
@@ -65,7 +65,7 @@ export async function askJson<T>(rules: string, input: string, schema: object, p
 
 export async function askGemini(rules: string, input: string, pause?: number): Promise<Card> {
   type Answer = { idea: string; color: string; note: Omit<Note, 'idea' | 'color'>; svg: string };
-  const { idea, color, note, svg } = await askJson<Answer>(rules, input, SCHEMA, pause);
+  const { idea, color, note, svg } = await askJson<Answer>(rules, input, SCHEMA, { pause });
   // It sometimes thinks out loud in this field, as in "Invalid? No, #b01c68".
   return { note: { ...note, color: /#[0-9a-f]{6}\b/i.exec(color)?.[0] ?? '', idea }, svg };
 }

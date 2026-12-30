@@ -7,20 +7,17 @@ export interface Ranked {
   language: string | null;
   stars: number;
   gain: number;
-  rank: number;
-  /** Places climbed since the previous round, 'new' if it was unranked, null if there is nothing to compare with. */
-  move: number | 'new' | null;
+  id: string;
 }
 
-type Row = Omit<Ranked, 'rank' | 'move'> & { id: string };
-
-function roundBefore(db: DatabaseSync, at: number): number | null {
+/** The newest round, or the newest one before `at`. */
+export function lastRound(db: DatabaseSync, at = Number.MAX_SAFE_INTEGER): number {
   const row = db.prepare('SELECT max(at) AS at FROM snapshots WHERE at < ?').get(at) as { at: number | null };
-  return row.at;
+  return row.at ?? 0;
 }
 
 /** Star gain over `window` for every repo seen in the round at `at`, best first. */
-function gainsAt(db: DatabaseSync, at: number, window: number): Row[] {
+export function rankByGain(db: DatabaseSync, window: number, at = lastRound(db)): Ranked[] {
   const start = at - window;
   const oldest = at - window * 1.5;
   // Without history only brand-new repos would have a gain, and that partial list would pass for a real ranking.
@@ -42,33 +39,16 @@ function gainsAt(db: DatabaseSync, at: number, window: number): Row[] {
          WHERE s.at = :at
        ) WHERE gain > 0 ORDER BY gain DESC, stars DESC, id`,
     )
-    .all({ at, start, oldest }) as unknown as Row[];
+    .all({ at, start, oldest }) as unknown as Ranked[];
 }
 
 /** Repos created in the last 30 days, by total stars. Needs no history. */
-function rookiesAt(db: DatabaseSync, at: number): Row[] {
+export function rankRookies(db: DatabaseSync, at = lastRound(db)): Ranked[] {
   return db
     .prepare(
       `SELECT r.id, r.name, r.description, r.language, s.stars, s.stars AS gain
        FROM snapshots s JOIN repos r ON r.id = s.repo_id
        WHERE s.at = ? AND r.created_at > ? ORDER BY s.stars DESC, r.id`,
     )
-    .all(at, at - WINDOW) as unknown as Row[];
+    .all(at, at - WINDOW) as unknown as Ranked[];
 }
-
-function withMoves(db: DatabaseSync, rowsAt: (at: number) => Row[]): Ranked[] {
-  const at = roundBefore(db, Number.MAX_SAFE_INTEGER);
-  if (at === null) return [];
-  const previousRound = roundBefore(db, at);
-  const previous = new Map((previousRound === null ? [] : rowsAt(previousRound)).map((r, i) => [r.id, i + 1]));
-  return rowsAt(at).map(({ id, ...row }, i) => {
-    const before = previous.get(id);
-    const move = previous.size === 0 ? null : before === undefined ? 'new' : before - (i + 1);
-    return { ...row, rank: i + 1, move };
-  });
-}
-
-export const rankByGain = (db: DatabaseSync, window: number): Ranked[] =>
-  withMoves(db, (at) => gainsAt(db, at, window));
-
-export const rankRookies = (db: DatabaseSync): Ranked[] => withMoves(db, (at) => rookiesAt(db, at));

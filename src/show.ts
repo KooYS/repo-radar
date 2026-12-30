@@ -3,15 +3,12 @@ import { rankByGain, rankRookies, type Ranked } from './rank.ts';
 
 const TOP = 15;
 
-const move = ({ move }: Ranked) =>
-  move === null || move === 0 ? '-' : move === 'new' ? 'NEW' : move > 0 ? `▲${move}` : `▼${-move}`;
-
 function print(title: string, rows: Ranked[], empty: string) {
   console.log(`\n${title}`);
   if (rows.length === 0) return console.log(`  ${empty}`);
-  for (const r of rows.slice(0, TOP))
+  for (const [i, r] of rows.slice(0, TOP).entries())
     console.log(
-      `${String(r.rank).padStart(3)} ${move(r).padEnd(5)} +${String(r.gain).padEnd(6)} ★${String(r.stars).padEnd(7)} ${r.name} (${r.language ?? 'n/a'})`,
+      `${String(i + 1).padStart(3)} +${String(r.gain).padEnd(6)} ★${String(r.stars).padEnd(7)} ${r.name} (${r.language ?? 'n/a'})`,
     );
 }
 

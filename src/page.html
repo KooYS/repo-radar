@@ -20,6 +20,7 @@ h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05;letter-spacin
 .grid li:nth-child(1 of :not([hidden])){grid-area:span 2/span 2}.grid li:nth-child(n+2 of :not([hidden])):nth-child(-n+4 of :not([hidden])){grid-column:span 2}
 .tile{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:16px 18px;overflow:hidden;border-radius:12px;background:var(--c);color:var(--on);cursor:pointer}
 .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-variant-numeric:tabular-nums}.rank{font-size:26px;font-weight:900;line-height:1}
+.move{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:6px;font-size:13px;font-weight:700;line-height:1.2;letter-spacing:0;vertical-align:middle;background:light-dark(#dfe2e6,#363b42)}.rank .move{background:var(--on);color:var(--c)}
 .tile strong{font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:12px 0 4px}.what{line-height:1.4;position:relative;z-index:1}
 .art{position:absolute;right:12px;bottom:10px;width:132px;transition:transform .25s}.art svg{display:block;width:100%;overflow:visible}
 .letter{display:block;font-size:150px;font-weight:900;line-height:1;text-align:right;opacity:.25}
@@ -37,7 +38,7 @@ main:has([value=gain]:checked) #new,main:has([value=new]:checked) #gain{display:
 .topics label{position:relative;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--soft);font-weight:700;font-size:15px;cursor:pointer}.topics small{font-size:13px;color:var(--dim)}
 .topics input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.topics label:has(:checked){background:var(--ink);color:var(--bg)}.topics :checked~small{color:inherit}.topics label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 section:not(:has(>ol>li:not([hidden]))){display:none}section:not(:has(>ol>li:not([hidden])))+section .more{display:none}
-h2.more{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:36px 0 12px}
+h2.more,h2.gone{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:36px 0 12px}
 .rest{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:10px}
 .rest a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 12px;height:100%;padding:14px 16px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
 .rest strong{font-size:17px;font-weight:900;line-height:1.35}.stars{font-size:14px;font-weight:700;line-height:1.65;font-variant-numeric:tabular-nums}
@@ -106,7 +107,7 @@ dialog[data-from]{--x:36px}dialog[data-from="-1"]{--x:-36px}dialog[data-from][op
 <script>
 for(const track of document.querySelectorAll('.track')){
 const all=[...track.querySelectorAll('dialog')],tiles=[...track.querySelectorAll('.tile')];
-track.querySelector('.topics').onchange=e=>{for(const li of track.querySelectorAll('[data-topic]'))li.hidden=e.target.value!==''&&li.dataset.topic!==e.target.value};
+track.querySelector('.topics').onchange=e=>{const v=e.target.value;for(const li of track.querySelectorAll('[data-topic]'))li.hidden=v==='fresh'?!('fresh' in li.dataset):v!==''&&li.dataset.topic!==v};
 tiles.forEach((t,i)=>t.onclick=()=>{delete all[i].dataset.from;all[i].showModal()});
 all.forEach((d,i)=>{
   const go=n=>{d.close();if(n){let j=i;do j=(j+n+all.length)%all.length;while(all[j].parentNode.hidden);all[j].dataset.from=n;all[j].showModal();all[j].scrollTop=0}else tiles[i].focus({preventScroll:true})};

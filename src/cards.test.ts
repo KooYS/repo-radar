@@ -26,10 +26,11 @@ test('rejects near-identical colors, page classes and broken notes', () => {
 test('tells the model what was wrong, then gives up after three tries', async () => {
   const seen: string[] = [];
   const bad = { ...good, svg: '<svg/>' };
-  const card = await makeCard('facts', [], async (input) => (seen.push(input), seen.length < 2 ? bad : good));
+  const card = await makeCard('facts', [], async (input) => (seen.push(input), seen.length < 2 ? bad : good), async () => null);
   assert.equal(card, good);
   assert.match(seen[1]!, /rejected: not a single/);
-  await assert.rejects(makeCard('facts', [], async () => bad), /not a single/);
+  await assert.rejects(makeCard('facts', [], async () => bad, async () => null), /not a single/);
+  await assert.rejects(makeCard('facts', [], async () => good, async () => 'names another purpose'), /another purpose/);
 });
 
 test('reads the Gemini reply and waits out a rate limit', async () => {

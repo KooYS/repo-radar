@@ -31,7 +31,7 @@ interface Reply {
 }
 
 /** One request to the free Gemini tier. Waits and retries when the per-minute limit or a server error hits. */
-export async function askGemini(rules: string, input: string, pause = 30_000): Promise<Card> {
+export async function askJson<T>(rules: string, input: string, schema: object, pause = 30_000): Promise<T> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('GEMINI_API_KEY is not set');
   for (let attempt = 1; ; attempt++) {
@@ -43,7 +43,7 @@ export async function askGemini(rules: string, input: string, pause = 30_000): P
         system_instruction: rules,
         input,
         store: false,
-        response_format: { type: 'text', mime_type: 'application/json', schema: SCHEMA },
+        response_format: { type: 'text', mime_type: 'application/json', schema },
       }),
       signal: AbortSignal.timeout(180_000),
     });
@@ -59,8 +59,13 @@ export async function askGemini(rules: string, input: string, pause = 30_000): P
       .map((c) => c.text ?? '')
       .join('');
     if (!text) throw new Error(`Gemini returned no text (${reply.status ?? 'no status'})`);
-    const { idea, color, note, svg } = JSON.parse(text) as { idea: string; color: string; note: Omit<Note, 'idea' | 'color'>; svg: string };
-    // It sometimes thinks out loud in this field, as in "Invalid? No, #b01c68".
-    return { note: { ...note, color: /#[0-9a-f]{6}\b/i.exec(color)?.[0] ?? '', idea }, svg };
+    return JSON.parse(text) as T;
   }
+}
+
+export async function askGemini(rules: string, input: string, pause?: number): Promise<Card> {
+  type Answer = { idea: string; color: string; note: Omit<Note, 'idea' | 'color'>; svg: string };
+  const { idea, color, note, svg } = await askJson<Answer>(rules, input, SCHEMA, pause);
+  // It sometimes thinks out loud in this field, as in "Invalid? No, #b01c68".
+  return { note: { ...note, color: /#[0-9a-f]{6}\b/i.exec(color)?.[0] ?? '', idea }, svg };
 }

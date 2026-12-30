@@ -11,6 +11,7 @@
     "test": "node --experimental-strip-types --no-warnings --test src/*.test.ts",
     "typecheck": "tsc",
     "build": "node --experimental-strip-types --no-warnings src/build.ts",
+    "lines": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} node --env-file-if-exists=.env --experimental-strip-types --no-warnings src/lines.ts",
     "cards": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} node --env-file-if-exists=.env --experimental-strip-types --no-warnings src/cards.ts"
   },
   "devDependencies": {

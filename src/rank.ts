@@ -1,11 +1,14 @@
 import type { DatabaseSync } from 'node:sqlite';
 import { DAY } from './db.ts';
 
-/** How many repos the page shows. */
+/** How many repos get a picture and a summary. */
 export const TOP = 10;
+/** How many repos the page lists in all. */
+export const SHOWN = 110;
 
 export interface Ranked {
   name: string;
+  description: string | null;
   language: string | null;
   stars: number;
   gain: number;
@@ -33,7 +36,7 @@ function gainsAt(db: DatabaseSync, at: number, window: number): Row[] {
   return db
     .prepare(
       `SELECT * FROM (
-         SELECT r.id, r.name, r.language, s.stars,
+         SELECT r.id, r.name, r.description, r.language, s.stars,
            s.stars - coalesce(
              (SELECT b.stars FROM snapshots b
               WHERE b.repo_id = r.id AND b.at <= :start AND b.at >= :oldest
@@ -51,7 +54,7 @@ function gainsAt(db: DatabaseSync, at: number, window: number): Row[] {
 function rookiesAt(db: DatabaseSync, at: number): Row[] {
   return db
     .prepare(
-      `SELECT r.id, r.name, r.language, s.stars, s.stars AS gain
+      `SELECT r.id, r.name, r.description, r.language, s.stars, s.stars AS gain
        FROM snapshots s JOIN repos r ON r.id = s.repo_id
        WHERE s.at = ? AND r.created_at > ? ORDER BY s.stars DESC, r.id`,
     )

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>요즘 뜨는 레포</title>
-<meta name="description" content="최근 30일 안에 생긴 인기 GitHub 레포를 그림과 짧은 요약으로 소개합니다. 주제별로 골라 볼 수 있습니다. 매일 갱신됩니다.">
+<meta name="description" content="최근 30일 동안 스타가 가장 많이 늘어난 GitHub 레포와 새로 나온 레포를 그림과 짧은 요약으로 소개합니다. 주제별로 골라 볼 수 있습니다. 매일 갱신됩니다.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -29,6 +29,10 @@ li:nth-child(1 of :not([hidden])) .tile{padding:24px 26px}li:nth-child(1 of :not
 li:nth-child(n+5 of :not([hidden])) .tile .art{position:static;flex:none;width:112px;margin:auto 0 0 auto;padding-top:8px}
 .tile:hover .art{transform:translateY(-8px) rotate(-2deg)}
 .tile:focus-visible,.bar :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tabs{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs label{position:relative;display:flex;flex-direction:column;padding:12px 18px;border-radius:12px;background:var(--soft);line-height:1.4;cursor:pointer}.tabs b{font-size:20px;font-weight:900;letter-spacing:-.02em}.tabs span{font-size:14px;color:var(--dim)}
+.tabs input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.tabs label:has(:checked){background:var(--ink);color:var(--bg)}.tabs :checked~span{color:inherit}.tabs label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+main:has([value=gain]:checked) #new,main:has([value=new]:checked) #gain{display:none}
 .topics{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .topics label{position:relative;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--soft);font-weight:700;font-size:15px;cursor:pointer}.topics small{font-size:13px;color:var(--dim)}
 .topics input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.topics label:has(:checked){background:var(--ink);color:var(--bg)}.topics :checked~small{color:inherit}.topics label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
@@ -40,7 +44,7 @@ h2.more{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:36px 0 12px}
 .line{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .rest a:hover strong{text-decoration:underline;text-underline-offset:3px}.rest a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 dialog{border:0;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden auto}dialog::backdrop{background:#000a}
-.cover{position:relative;overflow:hidden;background:var(--c);color:var(--on);padding:22px 24px;min-height:210px}.cover>div{max-width:60%}.cover .top{justify-content:start;gap:14px}
+.cover{position:relative;overflow:hidden;background:var(--c);color:var(--on);padding:22px 24px;min-height:210px}.cover>div{max-width:60%}.cover .top small{font-weight:500;margin-left:6px}.cover .top{justify-content:start;gap:14px}
 .cover h2{font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-.03em;margin:14px 0 6px}.cover p{margin:0 0 8px;line-height:1.4}.cover .art{width:min(34%,180px);right:18px;bottom:14px}
 .brief{padding:20px 24px 4px}.brief p{margin:0 0 10px}.brief>p:first-child{font-size:18px;font-weight:700;line-height:1.5}
 h3{font-size:14px;color:var(--dim);font-weight:700;margin:18px 0 8px}
@@ -90,21 +94,19 @@ dialog[data-from]{--x:36px}dialog[data-from="-1"]{--x:-36px}dialog[data-from][op
 </style>
 </head>
 <body><main>
-<header><h1>요즘 뜨는 레포</h1><p>최근 30일 신규 GitHub 레포, 스타순. {{date}}</p></header>
-<fieldset class="topics" aria-label="주제">
-{{chips}}
+<header><h1>요즘 뜨는 레포</h1><p>{{date}}</p></header>
+<fieldset class="tabs" aria-label="순위">
+<label><input type="radio" name="track" value="gain" checked><b>30일 급상승</b><span>30일 동안 스타가 가장 많이 늘어난 레포</span></label>
+<label><input type="radio" name="track" value="new"><b>30일 신규</b><span>30일 안에 새로 생긴 레포, 스타순</span></label>
 </fieldset>
-<section><ol class="grid">
-{{items}}
-</ol></section>
-<section><h2 class="more">그 밖의 인기 레포</h2><ol class="rest">
-{{more}}
-</ol></section>
+{{gain}}
+{{new}}
 <footer>설명, 주제, 그림은 AI가 각 레포의 소개를 읽고 만들었다. 직접 실행해 본 것은 아니라서 틀릴 수 있다.</footer>
 </main>
-<script>{
-const all=[...document.querySelectorAll('dialog')],tiles=[...document.querySelectorAll('.tile')];
-document.querySelector('.topics').onchange=e=>{for(const li of document.querySelectorAll('[data-topic]'))li.hidden=e.target.value!==''&&li.dataset.topic!==e.target.value};
+<script>
+for(const track of document.querySelectorAll('.track')){
+const all=[...track.querySelectorAll('dialog')],tiles=[...track.querySelectorAll('.tile')];
+track.querySelector('.topics').onchange=e=>{for(const li of track.querySelectorAll('[data-topic]'))li.hidden=e.target.value!==''&&li.dataset.topic!==e.target.value};
 tiles.forEach((t,i)=>t.onclick=()=>{delete all[i].dataset.from;all[i].showModal()});
 all.forEach((d,i)=>{
   const go=n=>{d.close();if(n){let j=i;do j=(j+n+all.length)%all.length;while(all[j].parentNode.hidden);all[j].dataset.from=n;all[j].showModal();all[j].scrollTop=0}else tiles[i].focus({preventScroll:true})};

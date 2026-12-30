@@ -1,6 +1,9 @@
 # 요즘 뜨는 레포
 
-최근 30일 안에 생긴 GitHub 레포를 스타순으로 약 110개 보여주는 페이지. 매일 아침 갱신되고, 주제별로 골라 볼 수 있다.
+요즘 인기 있는 GitHub 레포를 두 가지 순위로 110개씩 보여주는 페이지. 매일 아침 갱신되고, 주제별로 골라 볼 수 있다.
+
+- **30일 급상승**: 30일 동안 스타가 가장 많이 늘어난 레포
+- **30일 신규**: 30일 안에 새로 생긴 레포, 스타순
 
 **https://kooys.github.io/repo-radar/**
 
@@ -10,8 +13,8 @@
 
 [`daily.yml`](.github/workflows/daily.yml)이 하루에 한 번 아래 순서로 실행한다.
 
-1. `npm run collect`: 후보 레포의 스타 수를 `data/radar.db`에 저장한다.
-2. `npm run lines`: 새로 들어온 레포에 한 줄 설명과 주제를 붙여 `lines.json`에 저장한다. 규칙은 [`prompts/lines.md`](prompts/lines.md)에 있다. 성인물과 유료 사이트 광고는 `제외`로 표시되어 아래쪽 목록에 나오지 않는다.
+1. `npm run collect`: 후보 레포의 스타 수를 `data/radar.db`에 저장한다. 급상승 후보와 30일 전 스타 수는 [ClickHouse가 공개한 GitHub 이벤트 기록](https://ghe.clickhouse.tech/)에서 구하고, 직접 모은 기록이 30일 치 쌓인 레포는 그 기록을 쓴다.
+2. `npm run lines`: 새로 들어온 레포에 한 줄 설명과 주제를 붙여 `lines.json`에 저장한다. 규칙은 [`prompts/lines.md`](prompts/lines.md)에 있다. 성인물과 유료 사이트 광고는 `제외`로 표시되어 페이지에 나오지 않는다.
 3. `npm run cards`: 10위 안에 처음 들어온 레포의 소개 문서와 폴더 구조를 읽고 카드를 만든다. 규칙은 [`prompts/card.md`](prompts/card.md)에 있다.
 4. `npm run build`: 순위, 설명, 카드를 합쳐 `site/index.html`을 만든다.
 

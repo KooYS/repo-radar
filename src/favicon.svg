@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="16" fill="#3b69c9"/>
-<g transform="translate(32 33) scale(1.1) rotate(-8) translate(-32 -34)">
-<polygon points="32.0,14.0 39.3,24.4 51.5,28.2 43.9,38.4 44.0,51.1 32.0,47.0 20.0,51.1 20.1,38.4 12.5,28.2 24.7,24.4" fill="#ffd34d" stroke="#ffd34d" stroke-width="11" stroke-linejoin="round"/>
-<g fill="#2a2320"><ellipse cx="24.5" cy="33" rx="3.3" ry="4.2"/><ellipse cx="39.5" cy="33" rx="3.3" ry="4.2"/></g>
-<g fill="#fff"><circle cx="25.6" cy="31.4" r="1.2"/><circle cx="40.6" cy="31.4" r="1.2"/></g>
-<path d="M28 39.500q4 4.500 8 0" fill="none" stroke="#2a2320" stroke-width="2.8" stroke-linecap="round"/>
-<g fill="#ff8f6b"><ellipse cx="19" cy="39.5" rx="3.2" ry="2.2"/><ellipse cx="45" cy="39.5" rx="3.2" ry="2.2"/></g>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffffff" d="M2 0h2v1h-2zM11 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM1 2h1v1h-1zM5 2h5v1h-5zM13 2h1v1h-1zM1 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM13 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM13 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM3 8h3v1h-3zM13 8h1v1h-1zM1 9h1v1h-1zM13 9h1v1h-1zM1 10h2v1h-2zM12 10h1v1h-1zM0 11h1v1h-1zM2 11h3v1h-3zM10 11h2v1h-2zM0 12h1v1h-1zM3 12h1v1h-1zM10 12h1v1h-1zM1 13h1v1h-1zM10 13h1v1h-1zM2 14h2v1h-2zM6 14h2v1h-2zM10 14h1v1h-1zM4 15h2v1h-2zM8 15h2v1h-2z"/><path fill="#24292f" d="M2 1h2v1h-2zM11 1h2v1h-2zM2 2h3v1h-3zM10 2h3v1h-3zM2 3h11v1h-11zM2 4h11v1h-11zM2 5h1v1h-1zM6 5h2v1h-2zM2 6h1v1h-1zM6 6h2v1h-2zM2 7h1v1h-1zM6 7h2v1h-2zM2 8h1v1h-1zM6 8h1v1h-1zM2 9h11v1h-11zM3 10h9v1h-9zM1 11h1v1h-1zM5 11h5v1h-5zM1 12h2v1h-2zM4 12h6v1h-6zM2 13h8v1h-8zM4 14h2v1h-2zM8 14h2v1h-2z"/><path fill="#d6ffe6" d="M8 5h1v1h-1z"/><path fill="#35e07f" d="M9 5h2v1h-2zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h3v1h-3z"/><path fill="#e3e7ec" d="M11 5h2v1h-2zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h2v1h-2z"/><path fill="#0d1117" d="M4 6h2v1h-2zM4 7h2v1h-2z"/><path fill="#0a5c33" d="M9 6h2v1h-2zM9 7h2v1h-2z"/><path fill="#ff4d4d" d="M12 6h1v1h-1zM12 7h1v1h-1z"/><path fill="#ff9fb0" d="M7 8h1v1h-1z"/></svg>

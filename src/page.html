@@ -4,30 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>요즘 뜨는 레포</title>
-<meta name="description" content="최근 30일 안에 생긴 인기 GitHub 레포 10개를 그림과 짧은 요약으로 소개합니다. 매일 갱신됩니다.">
+<meta name="description" content="최근 30일 안에 생긴 인기 GitHub 레포를 그림과 짧은 요약으로 소개합니다. 주제별로 골라 볼 수 있습니다. 매일 갱신됩니다.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121316);--ink:light-dark(#14161a,#f1f2f4);--dim:light-dark(#5a616a,#a5acb5);--line:light-dark(#dfe2e6,#33373d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121316);--ink:light-dark(#14161a,#f1f2f4);--dim:light-dark(#5a616a,#a5acb5);--line:light-dark(#dfe2e6,#33373d);--soft:light-dark(#f1f2f4,#1e2024)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:1180px;margin:auto;padding:clamp(24px,4vw,48px) clamp(12px,3vw,32px) 48px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px;margin-bottom:20px}
 h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.05;letter-spacing:-.04em;margin:0}header p,footer{color:var(--dim);margin:0}footer{font-size:14px;margin-top:20px}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(264px,auto);gap:10px}
-/* 2x2 + three wide + six single = 16 cells, so ten repos fill the grid at 4 and at 2 columns. */
-.grid li:nth-child(1){grid-area:span 2/span 2}.grid li:nth-child(n+2):nth-child(-n+4){grid-column:span 2}
+/* 2x2 + three wide + six single = 16 cells, so ten repos fill the grid at 4 and at 2 columns.
+   Only visible cards count, so a filtered grid starts with a big one too. */
+.grid li:nth-child(1 of :not([hidden])){grid-area:span 2/span 2}.grid li:nth-child(n+2 of :not([hidden])):nth-child(-n+4 of :not([hidden])){grid-column:span 2}
 .tile{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:16px 18px;overflow:hidden;border-radius:12px;background:var(--c);color:var(--on);cursor:pointer}
 .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-variant-numeric:tabular-nums}.rank{font-size:26px;font-weight:900;line-height:1}
 .tile strong{font-size:24px;font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:12px 0 4px}.what{line-height:1.4;position:relative;z-index:1}
 .art{position:absolute;right:12px;bottom:10px;width:132px;transition:transform .25s}.art svg{display:block;width:100%;overflow:visible}
 .letter{display:block;font-size:150px;font-weight:900;line-height:1;text-align:right;opacity:.25}
-li:nth-child(n+2):nth-child(-n+4) .tile strong{font-size:30px}li:nth-child(n+2):nth-child(-n+4) .what{max-width:52%}li:nth-child(n+2):nth-child(-n+4) .tile .art{width:min(200px,44%);bottom:12px;right:16px}
-li:nth-child(1) .tile{padding:24px 26px}li:nth-child(1) .tile .rank{font-size:40px}li:nth-child(1) .tile strong{font-size:clamp(40px,5vw,58px);margin-top:18px}li:nth-child(1) .what{font-size:19px;max-width:22em}li:nth-child(1) .tile .art{width:min(62%,330px);right:4%;bottom:16px}
+li:nth-child(n+2 of :not([hidden])):nth-child(-n+4 of :not([hidden])) .tile strong{font-size:30px}li:nth-child(n+2 of :not([hidden])):nth-child(-n+4 of :not([hidden])) .what{max-width:52%}li:nth-child(n+2 of :not([hidden])):nth-child(-n+4 of :not([hidden])) .tile .art{width:min(200px,44%);bottom:12px;right:16px}
+li:nth-child(1 of :not([hidden])) .tile{padding:24px 26px}li:nth-child(1 of :not([hidden])) .tile .rank{font-size:40px}li:nth-child(1 of :not([hidden])) .tile strong{font-size:clamp(40px,5vw,58px);margin-top:18px}li:nth-child(1 of :not([hidden])) .what{font-size:19px;max-width:22em}li:nth-child(1 of :not([hidden])) .tile .art{width:min(62%,330px);right:4%;bottom:16px}
 /* Small cards keep the picture in the flow, so long text pushes it down instead of running under it. */
-li:nth-child(n+5) .tile .art{position:static;flex:none;width:112px;margin:auto 0 0 auto;padding-top:8px}
+li:nth-child(n+5 of :not([hidden])) .tile .art{position:static;flex:none;width:112px;margin:auto 0 0 auto;padding-top:8px}
 .tile:hover .art{transform:translateY(-8px) rotate(-2deg)}
 .tile:focus-visible,.bar :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.topics{border:0;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.topics label{position:relative;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--soft);font-weight:700;font-size:15px;cursor:pointer}.topics small{font-size:13px;color:var(--dim)}
+.topics input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.topics label:has(:checked){background:var(--ink);color:var(--bg)}.topics :checked~small{color:inherit}.topics label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+section:not(:has(li:not([hidden]))){display:none}section:not(:has(li:not([hidden])))+section .more{display:none}
+h2.more{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:36px 0 12px}
+.rest{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:10px}
+.rest a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:4px 12px;height:100%;padding:14px 16px;border-radius:12px;background:var(--soft);color:inherit;text-decoration:none}
+.rest strong{font-size:17px;font-weight:900;line-height:1.35}.stars{font-size:14px;font-weight:700;line-height:1.65;font-variant-numeric:tabular-nums}
+.line{grid-column:1/-1;font-size:15px;line-height:1.45;color:var(--dim);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.rest a:hover strong{text-decoration:underline;text-underline-offset:3px}.rest a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 dialog{border:0;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:16px;background:var(--bg);color:var(--ink);overflow:hidden auto}dialog::backdrop{background:#000a}
 .cover{position:relative;overflow:hidden;background:var(--c);color:var(--on);padding:22px 24px;min-height:210px}.cover>div{max-width:60%}.cover .top{justify-content:start;gap:14px}
 .cover h2{font-size:36px;font-weight:900;line-height:1.1;letter-spacing:-.03em;margin:14px 0 6px}.cover p{margin:0 0 8px;line-height:1.4}.cover .art{width:min(34%,180px);right:18px;bottom:14px}
@@ -38,15 +49,17 @@ h3{font-size:14px;color:var(--dim);font-weight:700;margin:18px 0 8px}
 dl{margin:0 0 18px}dl div{display:flex;gap:12px;padding:5px 0;border-top:1px solid var(--line)}dt{flex:0 0 76px;color:var(--dim)}dd{margin:0;min-width:0}.fit b{margin-right:6px}
 .bar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 24px;background:var(--bg);border-top:1px solid var(--line)}
 .bar button,.bar a{font:700 15px/1 "Gothic A1","Apple SD Gothic Neo",sans-serif;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;text-decoration:none;cursor:pointer}.close{margin-left:auto}
+/* With one, two or four cards left, the last one stretches over the gap beside it. */
+@media(min-width:861px){.grid>li:nth-child(1 of :not([hidden])):nth-last-child(1 of :not([hidden])),.grid>li:nth-child(4 of :not([hidden])):nth-last-child(1 of :not([hidden])){grid-column:1/-1}.grid>li:nth-child(2 of :not([hidden])):nth-last-child(1 of :not([hidden])){grid-row:span 2}}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(248px,auto)}}
-@media(max-width:480px){.grid{gap:8px;grid-auto-rows:minmax(220px,auto)}.grid li:nth-child(1){grid-row:span 1;min-height:450px}.tile{padding:14px}.tile strong{font-size:20px}.what{font-size:15px}li:nth-child(n+5) .tile .art{width:96px}li:nth-child(n+2):nth-child(-n+4) .tile .art{width:44%;right:4px}li:nth-child(1) .tile{padding:18px}.bar{padding:10px 12px}.bar button,.bar a{padding:0 11px}.brief,.cover{padding-left:18px;padding-right:18px}}
+@media(max-width:480px){.grid{gap:8px;grid-auto-rows:minmax(220px,auto)}.grid li:nth-child(1 of :not([hidden])){grid-row:span 1;min-height:450px}.tile{padding:14px}.tile strong{font-size:20px}.what{font-size:15px}li:nth-child(n+5 of :not([hidden])) .tile .art{width:96px}li:nth-child(n+2 of :not([hidden])):nth-child(-n+4 of :not([hidden])) .tile .art{width:44%;right:4px}li:nth-child(1 of :not([hidden])) .tile{padding:18px}.bar{padding:10px 12px}.bar button,.bar a{padding:0 11px}.brief,.cover{padding-left:18px;padding-right:18px}}
 @media(prefers-reduced-motion:reduce){.art{transition:none}.tile:hover .art{transform:none}}
 /* Only a swinging picture in first place moves on its own. The rest play on hover, on focus, or in the open dialog. */
 @media(prefers-reduced-motion:no-preference){
 .art *{transform-box:fill-box;transform-origin:center}
 .tile{animation:rise .5s cubic-bezier(.2,.8,.3,1) calc(var(--i)*45ms) backwards}
 .art .sway{transform-origin:50% 0;animation:sway 3.5s ease-in-out infinite alternate paused}
-li:first-child .sway{animation-play-state:running}
+li:nth-child(1 of :not([hidden])) .sway{animation-play-state:running}
 .lift{animation:lift 1.6s ease-in-out infinite paused}
 .art .drip{transform-origin:50% 100%;animation:drip 1.4s ease-in-out infinite paused}
 .sun{animation:sun 3s ease-in-out infinite paused}
@@ -78,16 +91,23 @@ dialog[data-from]{--x:36px}dialog[data-from="-1"]{--x:-36px}dialog[data-from][op
 </head>
 <body><main>
 <header><h1>요즘 뜨는 레포</h1><p>최근 30일 신규 GitHub 레포, 스타순. {{date}}</p></header>
-<ol class="grid">
+<fieldset class="topics" aria-label="주제">
+{{chips}}
+</fieldset>
+<section><ol class="grid">
 {{items}}
-</ol>
-<footer>요약과 그림은 AI가 각 레포의 소개 문서와 폴더 구조를 보고 만들었다. 직접 실행해 본 것은 아니라서 틀릴 수 있다.</footer>
+</ol></section>
+<section><h2 class="more">그 밖의 인기 레포</h2><ol class="rest">
+{{more}}
+</ol></section>
+<footer>설명, 주제, 그림은 AI가 각 레포의 소개를 읽고 만들었다. 직접 실행해 본 것은 아니라서 틀릴 수 있다.</footer>
 </main>
 <script>{
 const all=[...document.querySelectorAll('dialog')],tiles=[...document.querySelectorAll('.tile')];
+document.querySelector('.topics').onchange=e=>{for(const li of document.querySelectorAll('[data-topic]'))li.hidden=e.target.value!==''&&li.dataset.topic!==e.target.value};
 tiles.forEach((t,i)=>t.onclick=()=>{delete all[i].dataset.from;all[i].showModal()});
 all.forEach((d,i)=>{
-  const go=n=>{d.close();if(n){const j=(i+n+all.length)%all.length;all[j].dataset.from=n;all[j].showModal();all[j].scrollTop=0}else tiles[i].focus({preventScroll:true})};
+  const go=n=>{d.close();if(n){let j=i;do j=(j+n+all.length)%all.length;while(all[j].parentNode.hidden);all[j].dataset.from=n;all[j].showModal();all[j].scrollTop=0}else tiles[i].focus({preventScroll:true})};
   d.onclick=e=>{if(e.target===d)go(0);const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
   d.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
 });

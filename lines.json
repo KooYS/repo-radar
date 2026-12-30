@@ -878,5 +878,9 @@
   "hejingzhouai/geminidock": {
     "what": "macOS Gemini 앱을 연결하는 백그라운드 에이전트",
     "topic": "AI 에이전트"
+  },
+  "huami1314/WCLab": {
+    "what": "탈옥 없이 iPhone WeChat의 실험 기능을 켜고 끄는 도구",
+    "topic": "앱·생활"
   }
 }

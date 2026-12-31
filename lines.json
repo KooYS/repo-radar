@@ -886,5 +886,25 @@
   "l0ng-ai/openidea": {
     "what": "코드 편집·디버깅과 코딩 에이전트 동시 실행용 개발 환경",
     "topic": "개발 도구"
+  },
+  "openbot-hub/openbot": {
+    "what": "여러 AI 에이전트를 한 화면에서 팀으로 실행하고 협업하는 앱",
+    "topic": "AI 에이전트"
+  },
+  "cheaper-inference/OmniRoute": {
+    "what": "여러 AI를 한 주소로 묶어 자동 전환하고 토큰을 아끼는 도구",
+    "topic": "AI 모델"
+  },
+  "DeadInternetStudios/wet-pixels": {
+    "what": "게임용 픽셀 아트와 실시간 3D 조명을 만드는 AI 스킬·도구",
+    "topic": "게임"
+  },
+  "hridaya423/kelvin": {
+    "what": "KiCad 호환 회로도·전자 기판 편집 및 3D 미리보기 도구",
+    "topic": "OS·기기"
+  },
+  "TargetZero1/paperbat": {
+    "what": "오프라인 PDF 편집·서명 앱과 스크립트·AI용 CLI·MCP 서버",
+    "topic": "앱·생활"
   }
 }

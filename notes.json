@@ -520,5 +520,38 @@
     "bad": "가짜 사이트가 악성코드를 뿌려 공식 GitHub·Scoop에서만 받아야 한다.",
     "color": "#42e6a4",
     "idea": "Golden file folder with rocket fins blasting off on twin flames"
+  },
+  "saadkamal/opensky": {
+    "what": "말이나 글로 컴퓨터를 대신 조작하는 AI 앱",
+    "tags": [
+      "에이전트",
+      "데스크톱 앱",
+      "AI"
+    ],
+    "why": "ChatGPT나 API 키는 물론, Ollama와 Whisper로 인터넷 없이도 쓸 수 있다. macOS·Windows·Linux를 모두 지원한다.",
+    "parts": [
+      [
+        "앱",
+        "Electron (JavaScript·HTML·CSS)"
+      ],
+      [
+        "제어",
+        "운영체제별 자동화 (Python·C#·Swift 등)"
+      ],
+      [
+        "AI·음성",
+        "ChatGPT·Gemini Live 또는 Ollama·Whisper"
+      ]
+    ],
+    "flow": [
+      "음성이나 글로 명령 입력",
+      "음성을 로컬에서 글로 변환",
+      "연결한 AI가 할 일 판단",
+      "앱 실행·클릭·스크롤·입력"
+    ],
+    "good": "손 대신 말로 화면 버튼을 누르고 창을 다룰 때",
+    "bad": "하루 한 번 190~320MB 업데이트를 받고(해제 가능), 일부 Linux 창 관리자는 기능이 제한된다",
+    "color": "#5a37bf",
+    "idea": "Megaphone blasting voice waves and cursor at button across sky cloud"
   }
 }

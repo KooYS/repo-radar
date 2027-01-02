@@ -926,5 +926,29 @@
   "AgentlyLabs/OpenFactory": {
     "what": "Claude·Codex 등 여러 AI 작업·한도 통합 관리 도구",
     "topic": "AI 에이전트"
+  },
+  "mino-minomushi/NatuPy": {
+    "what": "3D 아바타의 가슴 움직임을 계산하는 물리 라이브러리",
+    "topic": "영상·디자인"
+  },
+  "colombo-77/Trapman": {
+    "what": "AI 공격 에이전트를 유인해 가두는 무한 가짜 네트워크 미로",
+    "topic": "개발 도구"
+  },
+  "anomalyco/bleed": {
+    "what": "디자인·사진·셰이더·코드를 사람과 AI가 함께 다루는 도구",
+    "topic": "영상·디자인"
+  },
+  "AliSharjeell/BUADive": {
+    "what": "음성으로 지시하며 도중 수정이 가능한 컴퓨터 조작 AI 에이전트",
+    "topic": "AI 에이전트"
+  },
+  "nassim-arifette/mobile-runner": {
+    "what": "Android·iPhone을 띄워 직접·AI로 테스트하는 도구",
+    "topic": "개발 도구"
+  },
+  "hejingzhouai/geminidock": {
+    "what": "macOS Gemini 앱을 백그라운드 에이전트로 연결하는 도구",
+    "topic": "AI 에이전트"
   }
 }
